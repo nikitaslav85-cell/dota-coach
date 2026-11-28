@@ -58,3 +58,1133 @@ button{font:inherit;cursor:pointer}
 .team{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0}
 .team .slot{height:56px;position:relative;background:var(--deep);border:1px dashed var(--line);border-radius:6px;overflow:hidden;color:var(--txt);padding:0;display:flex;align-items:center;justify-content:center;font-size:18px}
 .team .slot img,.team .slot .p.badge{display:flex;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:top center;border-radius:0}
+.team .slot.cur{border:2px solid var(--gold);box-shadow:0 0 10px var(--gold)}
+.team .slot .tag{position:absolute;left:0;right:0;bottom:0;background:#000b;font-size:9px;line-height:13px;text-align:center;color:#fff}
+@keyframes flash{0%{filter:brightness(3);transform:scale(1.3);box-shadow:0 0 26px var(--gold)}100%{filter:none;transform:scale(1)}}
+.team .slot.flash{animation:flash .65s ease-out}
+.slot.itm{background:var(--deep);border:1px dashed var(--line);border-radius:6px;min-height:58px;padding:3px;color:var(--txt)}
+.inv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.inv .itm.new{animation:pop .6s}
+@keyframes pop{0%{transform:scale(.6);box-shadow:0 0 0 var(--gold)}60%{transform:scale(1.15);box-shadow:0 0 18px var(--gold)}100%{transform:scale(1)}}
+.shop{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:340px;overflow-y:auto;overscroll-behavior:contain}
+.it{background:var(--panel);border:1px solid var(--c);border-radius:6px;padding:3px;color:var(--txt);font-size:9px;text-align:center;transition:.15s}
+@media(hover:hover){.it:hover:not(:disabled){box-shadow:0 0 10px var(--c);transform:translateY(-2px)}}
+.it img.i{width:100%;display:block;border-radius:4px}
+.it small{display:block;color:var(--gold)}
+.it span{display:block;line-height:1.1;min-height:20px;overflow:hidden}
+.it.own{opacity:.45}
+.stabs .tab{font-size:11px;padding:8px 1px}
+.lane{display:flex;gap:8px;align-items:center;margin-bottom:8px;background:var(--panel);border:1px solid var(--gold2);padding:6px;border-radius:8px}
+.lane .p{width:100px;height:56px;object-fit:cover;object-position:top center;flex:none;border-radius:4px}
+.party{display:grid;gap:8px}
+.party .btn{padding:16px;font-size:16px;text-align:left}
+.status{font-size:12px;color:var(--dim);margin:6px 0 10px}
+.qb{background:var(--panel);border:1px solid var(--gold);border-radius:8px;padding:8px;margin-top:10px;font-size:12px;box-shadow:0 0 10px var(--gold2)}
+.qbh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.qbg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.wbar{position:relative;display:flex;height:22px;border-radius:11px;overflow:hidden;background:var(--deep);border:1px solid var(--gold2);margin:8px 0}
+.wbar i{background:linear-gradient(90deg,#1f9d55,#3fe08a)}
+.wbar b{background:linear-gradient(90deg,#e0483e,#8e1d17)}
+.wbar i,.wbar b{display:block;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.wbar span{position:absolute;top:0;line-height:20px;font:700 11px sans-serif;color:#fff;text-shadow:0 1px 2px #000;padding:0 9px}
+.wbar .wl{left:0}.wbar .wr{right:0}
+#chat{max-height:250px;min-height:80px;overflow:auto;background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:6px}
+@keyframes slide{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.lg{display:flex;gap:8px;align-items:center;background:linear-gradient(90deg,var(--panel),var(--deep));border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:5px 7px;margin:0 0 5px;font-size:12px;animation:slide .35s ease-out}
+.lg.al{border-left-color:#7fd48a}.lg.en{border-left-color:#ff8b83}.lg.sys{border-left-color:var(--gold)}.lg.tm{border-left-color:#7fb8ff}
+.lg .tx{flex:1;min-width:0}.lg .tx b{margin-right:6px}.lg .tx small{color:var(--dim);font-size:10px;margin-right:6px}
+.lg .ic{flex:none;width:38px;height:38px;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--deep);border:1px solid var(--line);font-size:20px}
+.lg .ic.it2{width:46px;height:34px}
+.lg .ic img,.lg .ic .badge{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:top center;border-radius:0}
+.lg .ic.it2 img,.lg .ic.it2 .badge{object-fit:contain}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0));transform:translateX(-50%);background:#000d;border:1px solid var(--gold);padding:8px 14px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+#modal,#scan,#set,#adm,#rate{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:30;padding:calc(24px + env(safe-area-inset-top,0px)) 16px 20px}
+#modal.on,#scan.on,#set.on,#adm.on,#rate.on{display:flex}
+#rate{z-index:35}
+.card{background:linear-gradient(var(--panel),var(--deep));border:2px solid var(--gold);border-radius:12px;padding:16px;text-align:center;width:100%;max-width:380px;max-height:90vh;overflow:auto;box-shadow:0 0 28px var(--gold2)}
+.card h3{margin:4px 0 8px;font:700 22px Georgia,serif;color:var(--gold)}
+.res{display:flex;gap:8px;align-items:center;text-align:left;background:var(--deep);border-radius:6px;padding:6px;margin-bottom:6px;font-size:12px}
+.res .m{font-size:30px}
+.fld{display:block;text-align:left;margin-bottom:10px;font-size:12px;color:var(--dim)}
+.fld select{width:100%;margin-top:4px;padding:9px;background:var(--deep);color:var(--txt);border:1px solid var(--line);border-radius:6px;font-size:14px}
+.tg{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);text-align:left}
+.cmp{margin:8px 0;text-align:left;font-size:12px}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#000;margin:3px 0}
+.bar i{background:var(--agi)}.bar b{background:var(--str)}
+.coach{font-style:italic;color:var(--gold);font-size:13px}
+.dim{color:var(--dim);font-size:12px}
+.mapw{margin:8px 0}
+.mapbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.mapbar b{font:700 20px Georgia,serif;color:var(--gold);text-shadow:0 0 8px var(--gold2)}
+#mapbox svg{display:block;width:100%;height:auto;border:2px solid var(--gold);border-radius:12px;box-shadow:0 0 16px var(--gold2);background:#0f1f18}
+.hm{transition:transform 1.4s ease-in-out}
+.hm .ring{fill:none;stroke-width:2.5}.hm.rd .ring{stroke:#3fe08a}.hm.dr .ring{stroke:#ff5a4f}.hm.lv .ring{stroke:#ffd86b;stroke-width:3.2}
+.ini{font:700 8px sans-serif;fill:#fff}
+.pn{font:700 7px sans-serif;fill:#ffd86b;paint-order:stroke;stroke:#000;stroke-width:2px}
+.tw rect{transition:fill .6s,opacity .6s}.tw text{font:700 6.5px sans-serif;fill:#fff;pointer-events:none}
+.tw.R rect{fill:#2fd27a;filter:drop-shadow(0 0 3px #2fd27a)}.tw.D rect{fill:#e0483e;filter:drop-shadow(0 0 3px #e0483e)}
+.tw.down rect{fill:#555;filter:none;opacity:.3}.tw.down text{opacity:.3}
+.anc polygon{transition:fill .6s}
+.anc.R polygon{fill:#1f9d55;stroke:#8fffc0;stroke-width:2;filter:drop-shadow(0 0 5px #2fd27a)}
+.anc.D polygon{fill:#b3251d;stroke:#ffa59e;stroke-width:2;filter:drop-shadow(0 0 5px #e0483e)}
+.anc.down polygon{fill:#444;stroke:#777;filter:none}
+.anc text{font:700 9px sans-serif;fill:#fff}
+#pit circle{transition:stroke .4s}#pit.hot circle{stroke:#ffee33;stroke-width:3}
+.maplbl{font:700 9px sans-serif;fill:#cfe;opacity:.8}
+.trk{font-size:11px}.trk.hidden{display:none}
+.tr{display:grid;grid-template-columns:36px 22px 46px 36px 1fr 22px;gap:4px;align-items:center;padding:2px 3px;border-bottom:1px solid var(--line)}
+.tr.hd{color:var(--dim);font-size:10px}
+.tr.me{background:linear-gradient(90deg,var(--gold2),transparent)}
+.tr .hi{display:block}
+.tr .hi img,.tr .hi .badge{width:36px;height:22px;object-fit:cover;object-position:top center;border-radius:3px;display:flex;aspect-ratio:auto;font-size:9px}
+.tr .lv{text-align:center;font-weight:700;color:var(--gold)}
+.th{display:flex;justify-content:space-between;padding:4px 6px;font-weight:700;margin-top:4px;border-radius:4px}
+.th.rd{background:#10331f;color:#7fe6a8}.th.dr{background:#3a1512;color:#ff9d95}
+.its{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.mi{display:block;aspect-ratio:88/64;background:var(--deep);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.mi img,.mi .badge{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;display:flex;border-radius:0;font-size:7px}
+.trkh{display:flex;justify-content:space-between;align-items:center}
+#adminBtn{flex:none;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1205;border:1px solid var(--gold);border-radius:6px;font-weight:700;font-size:11px;padding:0 8px}
+.hero.rec{box-shadow:0 0 14px #ffd86b;outline:2px solid #ffd86b}
+.sec{text-align:left;color:var(--gold);font-weight:700;margin:12px 0 4px}
+.btns4{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.card input[type=number]{flex:1;min-width:0;padding:9px;border-radius:6px;border:1px solid var(--line);background:var(--deep);color:var(--txt);font-size:14px}
+#ban{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;background:radial-gradient(circle at 50% 30%,#7a0a0a,#2a0000 70%);color:#ffdede}
+#ban.on{display:flex}
+#ban .bx{max-width:420px}#ban h1{font:800 26px Georgia,serif;margin:8px 0;color:#fff;text-shadow:0 0 18px #ff2a2a}
+#ban .vac{font-size:70px;filter:drop-shadow(0 0 16px #ff2a2a)}
+.pc{background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px;text-align:left;font-size:12px}
+.pc.ban{border-color:#e0483e}
+.pch{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.pcs{color:var(--dim);margin:3px 0 6px;line-height:1.5}
+.pcr{display:flex;gap:5px;margin-top:5px;align-items:center;flex-wrap:wrap}
+.pcr input[type=number],.pcr input[type=text]{flex:1;min-width:70px;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font-size:13px}
+.rb{background:none;border:1px solid var(--line);border-radius:4px;color:var(--gold);font-size:12px;padding:0;height:22px}
+.rl{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:6px}
+details.lk{margin:6px 0 10px;font-size:12px;color:var(--dim)}details.lk input{width:100%;margin:4px 0;padding:7px;border-radius:6px;border:1px solid var(--line);background:var(--deep);color:var(--txt)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div>Золото<b id="gold">0</b></div>
+  <div>Осколки<b id="shards">0</b></div>
+  <div>Порядочность<b id="dec">10 000</b></div>
+  <button id="gear" aria-label="Настройки визуала">⚙️</button>
+</header>
+<div id="turn"></div>
+
+<section id="s-party" class="on">
+  <h2>Размер пати</h2>
+  <p class="dim">Живые игроки ходят по очереди с одного устройства, остальные места займут боты.</p>
+  <div class="status" id="dataStatus">Загрузка героев и предметов из OpenDota…</div>
+  <div class="status" id="cloudStatus">☁️ Облако: подключение…</div>
+  <details class="lk"><summary>Привязать игроков к Telegram ID (необязательно, для репортов и похвал)</summary>
+    <input type="number" id="lk2" placeholder="Telegram ID игрока 2"><input type="number" id="lk3" placeholder="Telegram ID игрока 3">
+    <input type="number" id="lk4" placeholder="Telegram ID игрока 4"><input type="number" id="lk5" placeholder="Telegram ID игрока 5">
+  </details>
+  <div class="party">
+    <button class="btn" data-party="1">Соло (1 + 4 бота)</button>
+    <button class="btn" data-party="2">Дуо (2 + 3 бота)</button>
+    <button class="btn" data-party="3">Трио (3 + 2 бота)</button>
+    <button class="btn" data-party="5">Фулл-пати (5 игроков)</button>
+  </div>
+</section>
+
+<section id="s-draft">
+  <h2>Драфт: выбери героя</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="row">
+    <input type="search" id="q" placeholder="Поиск героя (рус / eng)">
+    <button class="btn" id="qc" aria-label="Очистить">✕</button>
+  </div>
+  <div class="row"><label class="sw"><input type="checkbox" id="metaSw"> Мета патча 🔥</label><span class="dim" id="cnt"></span></div>
+  <div class="grid" id="heroGrid"></div>
+  <p class="dim">Последний пик можно отменить тапом по его слоту.</p>
+  <div class="team" id="picked"></div>
+</section>
+
+<section id="s-lanes">
+  <h2>Выбор роли</h2>
+  <div class="lane" id="laneHero"></div>
+  <div class="btns" id="roleBtns"></div>
+</section>
+
+<section id="s-match">
+  <div class="wbar" id="mbar"><i style="width:50%"></i><b style="width:50%"></b><span class="wl">Radiant 50%</span><span class="wr">50% Dire</span></div>
+  <div class="mapw">
+    <div class="mapbar"><b id="mapClock">0:00</b><span id="mapStage" class="dim">Лайнинг</span></div>
+    <div id="mapbox"></div>
+  </div>
+  <div class="trkh"><h2>Трекер персонажей</h2><button class="btn sm" data-tab="1">Tab ▾</button></div>
+  <div class="trk" id="tracker"></div>
+  <div class="team" id="teamRow"></div>
+  <div class="tabs stabs">
+    <button class="tab on" style="--c:#8a6d3b" data-shop="start">Начальный закуп (до 600g)</button>
+    <button class="tab" style="--c:#3b8ee8" data-shop="basic">Базовые</button>
+    <button class="tab" style="--c:#7b5bd6" data-shop="upg">Улучшения / Артефакты</button>
+  </div>
+  <div class="row"><input type="search" id="iq" placeholder="Поиск предмета по названию"></div>
+  <div class="shop" id="shop"></div>
+  <div class="qb" id="qb"></div>
+  <h2>Инвентарь <span class="dim">(тап — продать за 50%)</span></h2>
+  <div class="inv" id="inv"></div>
+  <div class="btns">
+    <button class="btn" id="farm">Фармить +400</button>
+    <button class="btn" id="pause">Пауза «?»</button>
+    <button class="btn" id="tip">Типнуть в ответ (50 💎)</button>
+    <button class="btn red" id="smash">Разбить шмотки и встать в Амулет</button>
+    <button class="btn wide" id="endTurn">Закончить ход</button>
+    <button class="btn wide" id="finish">Завершить игру и получить разбор</button>
+  </div>
+  <h2>Чат</h2>
+  <div id="chat"></div>
+</section>
+
+<div id="modal"><div class="card">
+  <h3>Разбор партии</h3>
+  <div id="mList"></div>
+  <p id="mText" class="dim"></p>
+  <div class="btns"><button class="btn" id="share">Поделиться разбором</button><button class="btn" id="again">Новая партия</button></div>
+</div></div>
+<div id="scan"><div class="card">
+  <div id="scanBody"></div><p id="coach" class="coach"></p>
+  <button class="btn" id="scanGo" style="width:100%">В бой</button>
+</div></div>
+<div id="set"><div class="card">
+  <h3>⚙️ Настройки визуала</h3>
+  <label class="fld">Тема оформления
+    <select id="setTheme">
+      <option value="classic">Dota 2 Classic (Темно-золотая)</option>
+      <option value="crimson">Diretide / Crimson (Кроваво-красная)</option>
+      <option value="aghs">Aghanim's Labyrinth (Неоново-фиолетовая)</option>
+      <option value="amoled">AMOLED Black (Чисто черная для экономии батареи)</option>
+    </select></label>
+  <label class="fld">Размер карточек героев в сетке
+    <select id="setCards"><option value="compact">Компактный (4 в ряд)</option><option value="large">Крупный (3 в ряд)</option></select></label>
+  <label class="tg"><input type="checkbox" id="setSound"> Звуковые эффекты</label>
+  <label class="tg"><input type="checkbox" id="setHaptic"> Вибрация (Haptic Feedback)</label>
+  <label class="tg"><input type="checkbox" id="setBadges"> Показывать бейджи меты 🔥/💀</label>
+  <button class="btn" id="setReset" style="width:100%;margin-top:10px">Принудительно обновить базу патча (сбросить кэш)</button>
+  <button class="btn" id="setClose" style="width:100%;margin-top:6px">Готово</button>
+</div></div>
+<div id="rate"><div class="card">
+  <h3 id="rateTitle">Оценить игрока</h3><p id="rateSub" class="dim"></p>
+  <button class="btn" id="ratePraise" style="width:100%">👍 Похвалить (+100 порядочности)</button>
+  <label class="fld" style="margin-top:12px">Причина репорта
+    <select id="rateReason"><option>Токсичный чат</option><option>Фид / Разбил шмотки</option><option>Смурфинг / Читы</option></select></label>
+  <button class="btn red" id="rateReport" style="width:100%">🚩 Репорт (−250 порядочности)</button>
+  <button class="btn" id="rateClose" style="width:100%;margin-top:6px">Закрыть</button>
+</div></div>
+<div id="ban"><div class="bx"><div class="vac">⛔</div><h1>VAC / Патруль от Valve</h1>
+  <p>Ваш аккаунт заблокирован. Доступ к игре закрыт.</p><p>Причина: <b id="banReason"></b></p></div></div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ===== Telegram ===== */
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
+
+/* ===== Настройки визуала (localStorage) ===== */
+const SKEY = "dota_coach_settings_v3";
+const SET = Object.assign({theme:"classic",cards:"compact",sound:true,haptic:true,badges:true}, (()=>{ try{ return JSON.parse(localStorage.getItem(SKEY))||{}; }catch(e){ return {}; } })());
+const ADMIN_ID = 1810684304;
+const TGU = window.Telegram?.WebApp?.initDataUnsafe?.user || null;
+const currentUserId = TGU?.id ?? null;
+const isAdmin = () => currentUserId === ADMIN_ID;
+
+/* ===== Supabase (облачный профиль игрока) ===== */
+const SUPABASE_URL = 'https://vrizwfxlkzercnefspqt.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_s1NNh9hQaNOGxEfasL24oQ_avNWUEeB';
+let SB = null;
+try{ if(window.supabase && window.supabase.createClient) SB = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY); }catch(e){ SB=null; }
+let PROFILE = null, SYNC = {behavior:null,shards:null,mmr:null}, PEND = null, pTimer = null;
+const plusOn = () => !!(PROFILE && PROFILE.dota_plus);
+function setCloud(t){ const e=document.getElementById("cloudStatus"); if(e) e.textContent="☁️ "+t; }
+function cloudLabel(){
+  if(!PROFILE) return;
+  setCloud(`${PROFILE.username?"@"+PROFILE.username:PROFILE.first_name||PROFILE.tg_id} · ММР ${PROFILE.mmr} · порядочность ${PROFILE.behavior} · 💎${PROFILE.shards}`+(PROFILE.dota_plus?" · Dota Plus":"")+(PROFILE.lp_games>0?` · Low Priority: ${PROFILE.lp_games}`:""));
+}
+function pushProfile(patch){
+  if(!SB||!PROFILE) return;
+  Object.assign(PROFILE,patch); PEND=Object.assign(PEND||{},patch);
+  if(!pTimer) pTimer=setTimeout(flushProfile,2500);
+}
+async function flushProfile(){
+  pTimer=null; if(!PEND||!SB||!PROFILE) return;
+  const p=Object.assign({},PEND,{last_seen:new Date().toISOString()}); PEND=null;
+  try{
+    const r=await SB.from("players").update(p).eq("tg_id",PROFILE.tg_id); if(r.error) throw r.error;
+    ["behavior","shards","mmr"].forEach(k=>{ if(k in p) SYNC[k]=p[k]; });
+  }catch(e){ setCloud("ошибка записи: "+(e.message||e)); }
+}
+function syncSelf(){
+  const t=S.team[0]; if(!PROFILE||!t||!t.live||S.phase==="party") return;
+  const patch={}; if(t.dec!==PROFILE.behavior) patch.behavior=t.dec; if(t.shards!==PROFILE.shards) patch.shards=t.shards;
+  if("behavior" in patch || "shards" in patch) pushProfile(patch);
+}
+const myHero = () => S.team[0] && S.team[0].hero ? hero(S.team[0].hero).name : null;
+function applyBan(){
+  const on=!!(PROFILE && PROFILE.is_banned && !isAdmin());
+  document.getElementById("ban").classList.toggle("on",on);
+  if(on) document.getElementById("banReason").textContent=PROFILE.ban_reason||"Нарушение правил";
+  document.body.style.overflow=on?"hidden":"";
+}
+function adoptRow(d){
+  ["behavior","shards","mmr"].forEach(k=>{
+    if(d[k]!==SYNC[k] && !(PEND && k in PEND)){
+      PROFILE[k]=d[k]; SYNC[k]=d[k]; const t=S.team[0];
+      if(t && t.live && S.phase!=="party"){ if(k==="behavior") t.dec=d[k]; if(k==="shards") t.shards=d[k]; }
+    }
+  });
+  ["dota_plus","is_banned","ban_reason","reports_count","lp_games","username","first_name"].forEach(k=>{ PROFILE[k]=d[k]; });
+  applyBan(); stats(); cloudLabel(); if(S.phase==="draft") renderGrid();
+}
+async function pollSelf(){
+  if(!SB||!PROFILE) return;
+  try{ const r=await SB.from("players").select("*").eq("tg_id",PROFILE.tg_id).maybeSingle(); if(r.data) adoptRow(r.data); }catch(e){}
+}
+async function initCloud(){
+  if(!SB){ setCloud("офлайн (Supabase не загрузился)"); return; }
+  if(!TGU || !TGU.id){ setCloud("гость (открой игру из Telegram, чтобы сохранять прогресс)"); return; }
+  try{
+    const r=await SB.from("players").select("*").eq("tg_id",TGU.id).maybeSingle(); if(r.error) throw r.error;
+    let d=r.data; const now=new Date().toISOString();
+    if(!d){
+      const ins={tg_id:TGU.id,username:TGU.username||null,first_name:TGU.first_name||null,behavior:10000,shards:500,mmr:1000,dota_plus:false,is_banned:false,ban_reason:null,reports_count:0,lp_games:0,last_seen:now,current_hero:null};
+      const r2=await SB.from("players").insert(ins).select().single(); if(r2.error) throw r2.error; d=r2.data;
+    } else if(d.username!==(TGU.username||null) || d.first_name!==(TGU.first_name||null)){
+      await SB.from("players").update({username:TGU.username||null,first_name:TGU.first_name||null,last_seen:now}).eq("tg_id",TGU.id);
+      d.username=TGU.username||null; d.first_name=TGU.first_name||null;
+    }
+    PROFILE=d; SYNC={behavior:d.behavior,shards:d.shards,mmr:d.mmr};
+    pushProfile({}); applyBan(); cloudLabel(); stats();
+    setInterval(pollSelf,15000); setInterval(()=>pushProfile({}),45000);
+  }catch(e){ PROFILE=null; setCloud("ошибка подключения: "+(e.message||e)); }
+}
+async function dbBump(id,fn){
+  const r=await SB.from("players").select("*").eq("tg_id",id).maybeSingle();
+  if(r.error||!r.data) throw (r.error||new Error("игрок не найден"));
+  const patch=fn(r.data), r2=await SB.from("players").update(patch).eq("tg_id",id); if(r2.error) throw r2.error;
+  return Object.assign(r.data,patch);
+}
+function saveSet(){ try{ localStorage.setItem(SKEY,JSON.stringify(SET)); }catch(e){} }
+function applySet(){
+  document.documentElement.dataset.theme=SET.theme; document.body.dataset.cards=SET.cards;
+  const lb=document.getElementById("metaSw"); if(lb&&lb.parentElement) lb.parentElement.style.display=SET.badges?"":"none";
+  if(tg){ try{ const c={classic:"#0e1116",crimson:"#140a0b",aghs:"#0d0a18",amoled:"#000000"}[SET.theme]; tg.setHeaderColor(c); tg.setBackgroundColor(c); }catch(e){} }
+}
+function haptic(k){
+  if(!SET.haptic) return;
+  try{
+    const H=tg&&tg.HapticFeedback;
+    if(H){ if(k==="craft"||k==="coin") H.notificationOccurred("success"); else if(k==="err") H.notificationOccurred("error"); else if(k==="shard") H.notificationOccurred("warning"); else if(k==="smash") H.impactOccurred("heavy"); else H.impactOccurred("light"); }
+    else if(navigator.vibrate) navigator.vibrate(k==="err"||k==="smash"?40:12);
+  }catch(e){}
+}
+
+/* ===== Герои: [name, ru, slug, attr, meta] ===== */
+const ATTRS = {str:{n:"Сила",c:"#e0483e"},agi:{n:"Ловкость",c:"#2fd27a"},int:{n:"Интеллект",c:"#3b8ee8"},uni:{n:"Универсалы",c:"#f0902c"}};
+const FBR = {axe:"DI",skeleton_king:"CD",pudge:"D",earthshaker:"DI",sven:"CD",life_stealer:"CE",abyssal_underlord:"I",antimage:"CE",phantom_assassin:"CE",drow_ranger:"CP",juggernaut:"CP",nevermore:"CN",faceless_void:"CDI",slark:"CE",crystal_maiden:"DN",zuus:"N",witch_doctor:"DN",necrolyte:"N",queenofpain:"NE",storm_spirit:"NE",obsidian_destroyer:"CD",meepo:"CE",void_spirit:"NE",abaddon:"D",bane:"DN",rattletrap:"DI",dazzle:"D",enigma:"DI",invoker:"N",magnataur:"DI",mirana:"DE",nyx_assassin:"DNI",pangolier:"DEI",sand_king:"DI",snapfire:"DN",techies:"DN",shredder:"NE",vengefulspirit:"DI",venomancer:"DN",windrunner:"DE"};
+const RM = {Carry:"C",Disabler:"D",Nuker:"N",Initiator:"I",Escape:"E",Pusher:"P",Jungler:"J",Support:"S"};
+const FALLBACK_HEROES = [
+ ["Axe","Топор","axe","str","A"],["Wraith King","Король-Призрак","skeleton_king","str","B"],["Pudge","Пудж","pudge","str","A"],
+ ["Earthshaker","Землетряс","earthshaker","str","B"],["Sven","Свен","sven","str","C"],["Lifestealer","Лайфстилер","life_stealer","str","S"],["Underlord","Андерлорд","abyssal_underlord","str","A"],
+ ["Anti-Mage","Анти-Маг","antimage","agi","B"],["Phantom Assassin","Фантомная убийца","phantom_assassin","agi","S"],["Drow Ranger","Дроу Рейнджер","drow_ranger","agi","B"],
+ ["Juggernaut","Джаггернаут","juggernaut","agi","A"],["Shadow Fiend","Шэдоу Финд","nevermore","agi","C"],["Faceless Void","Фейслесс Войд","faceless_void","agi","A"],["Slark","Слэрк","slark","agi","S"],
+ ["Crystal Maiden","Кристальная дева","crystal_maiden","int","B"],["Zeus","Зевс","zuus","int","A"],["Witch Doctor","Витч Доктор","witch_doctor","int","B"],
+ ["Necrophos","Некрофос","necrolyte","int","S"],["Queen of Pain","Королева Боли","queenofpain","int","A"],["Storm Spirit","Шторм Спирит","storm_spirit","int","C"],["Outworld Destroyer","Разрушитель","obsidian_destroyer","int","B"],
+ ["Meepo","Мипо","meepo","uni","C"],["Void Spirit","Войд Спирит","void_spirit","uni","A"],["Abaddon","Абаддон","abaddon","uni","B"],["Bane","Бейн","bane","uni","B"],
+ ["Clockwerk","Клокверк","rattletrap","uni","A"],["Dazzle","Даззл","dazzle","uni","C"],["Enigma","Энигма","enigma","uni","B"],["Invoker","Инвокер","invoker","uni","S"],
+ ["Magnus","Магнус","magnataur","uni","A"],["Mirana","Мирана","mirana","uni","B"],["Nyx Assassin","Никс","nyx_assassin","uni","A"],["Pangolier","Панголиер","pangolier","uni","S"],
+ ["Sand King","Сэнд Кинг","sand_king","uni","B"],["Snapfire","Снапфайр","snapfire","uni","A"],["Techies","Техис","techies","uni","C"],["Timbersaw","Тимберсо","shredder","uni","B"],
+ ["Vengeful Spirit","Венжфул Спирит","vengefulspirit","agi","A"],["Venomancer","Веномансер","venomancer","uni","S"],["Windranger","Виндранер","windrunner","uni","A"]
+].map(h => ({name:h[0], ru:h[1], slug:h[2], attr:h[3], meta:h[4], rl:FBR[h[2]]||""}));
+let HEROES = FALLBACK_HEROES;
+const MV = {S:3,A:2,B:1,C:0};
+const hero = s => HEROES.find(h => h.slug === s);
+
+/* ===== Загрузка данных: OpenDota API + кэш 24 ч ===== */
+const API = "https://api.opendota.com/api";
+const CDN = "https://cdn.akamai.steamstatic.com";
+const CDN_ALT = "https://cdn.cloudflare.steamstatic.com";
+const TTL = 24*3600*1000;
+const CKEY = "dota_coach_cache_v4";
+let CACHE = {};
+function cload(){
+  try{ const o=JSON.parse(localStorage.getItem(CKEY)); if(o && typeof o==="object") CACHE=o; }catch(e){}
+  ["dsim_heroes_v1","dsim_heroes_v2","dsim_items_v1","dsim_items_v2","dota_coach_cache_v3"].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
+}
+function cget(part){ const o=CACHE[part]; return o && o.d && Date.now()-o.t<TTL ? o.d : null; }
+function cset(part,d){ CACHE[part]={t:Date.now(),d:d}; try{ localStorage.setItem(CKEY,JSON.stringify(CACHE)); }catch(e){} }
+async function jget(url){
+  const c=new AbortController(), t=setTimeout(()=>c.abort(),10000);
+  try{ const r=await fetch(url,{signal:c.signal}); if(!r.ok) throw new Error("HTTP "+r.status); return await r.json(); }
+  finally{ clearTimeout(t); }
+}
+function buildHeroes(raw){
+  const out=[];
+  raw.forEach(h=>{
+    if(!h||!h.name||!h.localized_name) return;
+    const attr = h.primary_attr==="all"||h.primary_attr==="universal" ? "uni" : h.primary_attr;
+    if(!ATTRS[attr]) return;
+    let pick=h["5_pick"]||0, win=h["5_win"]||0;
+    if(pick<200){ pick=0; win=0; for(let i=1;i<=8;i++){ pick+=h[i+"_pick"]||0; win+=h[i+"_win"]||0; } }
+    const wr = pick>=100 ? win/pick*100 : null;
+    let meta="B";
+    if(wr!==null){ meta = wr>=52?"S" : wr<=46?"C" : wr>=50?"A" : "B"; }
+    out.push({name:h.localized_name, ru:h.localized_name, slug:h.name.replace("npc_dota_hero_",""), attr:attr, meta:meta, wr:wr, img:h.img||"", rl:(h.roles||[]).map(r=>RM[r]||"").join("")});
+  });
+  return out.sort((a,b)=>a.name.localeCompare(b.name));
+}
+async function loadHeroes(){
+  let d=cget("h"), src="кэш";
+  if(!d){
+    try{ d=buildHeroes(await jget(API+"/heroStats")); if(d.length<100) throw new Error("мало героев"); cset("h",d); src="OpenDota"; }
+    catch(e){ d=null; }
+  }
+  if(!d){ d=FALLBACK_HEROES; src="резерв"; }
+  HEROES=d; return src;
+}
+
+/* ===== Предметы: OpenDota constants + резервный набор (без свитков рецептов в витрине) ===== */
+let ITEMS = {}, RLIST = [];
+const IMGBASE = CDN+"/apps/dota2/images/dota_react/items/";
+const iname = s => ITEMS[s] ? ITEMS[s].name : s;
+const icost = s => ITEMS[s] ? ITEMS[s].cost : 0;
+function icolor(s){ const i=ITEMS[s]; if(!i) return "#777"; return i.parts ? (i.cost>=2000?"#7b5bd6":"#3b8ee8") : "#8a6d3b"; }
+function finalizeItems(map){ ITEMS=map; RLIST=Object.values(map).filter(i=>i.parts).sort((a,b)=>b.cost-a.cost); }
+const shopTab = i => i.cost<=600 ? "start" : !i.parts ? "basic" : "upg";
+const WL = [
+ ["ward_observer","Observer Ward",0],["ward_sentry","Sentry Ward",50],["tango","Tango",90],["flask","Healing Salve",100],["clarity","Clarity",50],
+ ["enchanted_mango","Enchanted Mango",65],["faerie_fire","Faerie Fire",65],["branches","Iron Branch",50],["quelling_blade","Quelling Blade",100],
+ ["magic_stick","Magic Stick",200],["boots","Boots of Speed",500],["blades_of_attack","Blades of Attack",450],["broadsword","Broadsword",1000],
+ ["claymore","Claymore",1350],["ogre_axe","Ogre Axe",1000],["blade_of_alacrity","Blade of Alacrity",1000],["staff_of_wizardry","Staff of Wizardry",1000],
+ ["boots_of_elves","Band of Elvenskin",450],["mithril_hammer","Mithril Hammer",1600],["point_booster","Point Booster",1200],["ultimate_orb","Ultimate Orb",2800],
+ ["demon_edge","Demon Edge",2200],["blitz_knuckles","Blitz Knuckles",1000],["gloves","Gloves of Haste",450],["ring_of_health","Ring of Health",700],
+ ["void_stone","Void Stone",700],["blight_stone","Blight Stone",300],["shadow_amulet","Shadow Amulet",900],["quarterstaff","Quarterstaff",875],
+ ["blink","Blink Dagger",2250],["power_treads","Power Treads",1400],["phase_boots","Phase Boots",1500]
+];
+const WL_CRAFT = [
+ ["magic_wand","Magic Wand",["magic_stick","branches","branches","branches"],100],
+ ["maelstrom","Maelstrom",["mithril_hammer","gloves"],650],
+ ["desolator","Desolator",["mithril_hammer","mithril_hammer","blight_stone"],0],
+ ["black_king_bar","Black King Bar",["ogre_axe","mithril_hammer"],1450],
+ ["bfury","Battle Fury",["broadsword","claymore","ring_of_health","void_stone"],450],
+ ["ultimate_scepter","Aghanim's Scepter",["point_booster","ogre_axe","blade_of_alacrity","staff_of_wizardry"],0],
+ ["manta","Manta Style",["blade_of_alacrity","boots_of_elves","ultimate_orb"],650],
+ ["monkey_king_bar","Monkey King Bar",["demon_edge","blitz_knuckles","quarterstaff"],625],
+ ["greater_crit","Daedalus",["broadsword","blades_of_attack","demon_edge"],1500]
+];
+function buildItems(imgMap){
+  const o={}, im=k=>imgMap&&imgMap[k] ? CDN+imgMap[k] : IMGBASE+k+".png";
+  WL.forEach(r=>{ o[r[0]]={k:r[0],name:r[1],cost:r[2],img:im(r[0]),parts:null,rcost:0}; });
+  WL_CRAFT.forEach(r=>{ o[r[0]]={k:r[0],name:r[1],cost:r[2].reduce((a,c)=>a+o[c].cost,0)+r[3],img:im(r[0]),parts:r[2].slice(),rcost:r[3]}; });
+  return o;
+}
+async function loadItems(){
+  let m=cget("i"), src="кэш";
+  if(!m){
+    try{
+      const raw=await jget(API+"/constants/items"); m={};
+      WL.concat(WL_CRAFT).forEach(r=>{ const v=raw[r[0]]; if(v && v.img) m[r[0]]=v.img; });
+      if(Object.keys(m).length<10) throw new Error("плохой ответ");
+      cset("i",m); src="OpenDota";
+    }catch(e){ m=null; }
+  }
+  if(!m){ m={}; src="резерв"; }
+  finalizeItems(buildItems(m)); return src;
+}
+
+/* ===== Роли, предпочтения ботов, билды по таймингам ===== */
+const ROLES = ["Керри","Мид","Оффлейн","Саппорт 4","Саппорт 5"];
+const RS = ["К","М","О","П4","П5"];
+const PREF = [["agi","str"],["int","uni","agi"],["str","uni"],["uni","int"],["int","uni"]];
+const TARGETS = [["greater_crit","black_king_bar","blink"],["manta","blink","ultimate_scepter"],["black_king_bar","blink","desolator"],["blink","ultimate_scepter"],["blink","ultimate_scepter"]];
+function flat(k){ const i=ITEMS[k]; return i && i.parts ? i.parts.flatMap(flat) : [k]; }
+function buildPlan(role){ return TARGETS[role].filter(k=>ITEMS[k]).flatMap(flat); }
+const R_MAX = 10;
+
+/* ===== Состояние ===== */
+const S = {tab:"str", q:"", meta:false, size:1, team:[], turn:0, phase:"party", round:1, shop:"start", iq:"", qb:null, qbStack:[], enemy:[], flash:-1, win0:50, tick:0, tw:null, anc:null, mapEv:null, rosh:0, L:[0,0,0], foe:[], pl:{R:1,D:1}, over:null, mapTimer:null, bot:null, wins:0, fights:0};
+const $ = id => document.getElementById(id);
+const rnd = a => a[Math.floor(Math.random()*a.length)];
+const P = () => S.team[Math.min(S.turn, 4)] || null;
+const worth = p => p.inv.reduce((a,s)=>a+icost(s),0);
+
+/* ===== Картинки с fallback ===== */
+function fb(i){
+  if(!i.dataset.f && i.src.indexOf("cdn.akamai.steamstatic.com")>-1){ i.dataset.f="1"; i.src=i.src.replace("cdn.akamai.steamstatic.com","cdn.cloudflare.steamstatic.com"); return; }
+  const s=document.createElement("span"); s.className=i.className+" badge"; s.style.background=i.dataset.c;
+  s.textContent=i.dataset.n.replace(/[^A-Za-zА-Яа-я]/g,"").slice(0,2); i.onerror=null; i.replaceWith(s);
+}
+function img(url,name,color,cls,lazy){
+  return `<img class="${cls}" src="${url}" alt="${name}" data-n="${name}" data-c="${color}" ${lazy?'loading="lazy" ':''}decoding="async" onerror="fb(this)">`;
+}
+const heroUrl = h => h.img && h.img.indexOf("dota_react/heroes/")>-1 ? CDN+h.img : `${CDN}/apps/dota2/images/dota_react/heroes/${h.slug}.png`;
+const heroImg = (h,lazy)=>img(heroUrl(h),h.name,ATTRS[h.attr].c,"p",lazy);
+const itemImg = (s,lazy)=>img(ITEMS[s].img,ITEMS[s].name,icolor(s),"i",lazy);
+
+/* ===== Звук ===== */
+let AC=null;
+function tone(f,t,d,type,v){ if(!AC) return; const o=AC.createOscillator(),g=AC.createGain(); o.type=type||"sine"; o.frequency.value=f; g.gain.setValueAtTime(v||.15,AC.currentTime+t); g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t+d); o.connect(g); g.connect(AC.destination); o.start(AC.currentTime+t); o.stop(AC.currentTime+t+d); }
+function sfx(k){
+  haptic(k);
+  if(!SET.sound) return;
+  if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; } }
+  if(AC.state==="suspended") AC.resume();
+  if(k==="click") tone(500,0,.06,"square",.06);
+  if(k==="buy"){ tone(660,0,.08); tone(880,.08,.1); }
+  if(k==="craft"){ [523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.09,.25,"triangle",.2)); }
+  if(k==="shard"){ [1568,2093,2637].forEach((f,i)=>tone(f,i*.07,.5,"sine",.18)); }
+  if(k==="err") tone(140,0,.25,"sawtooth",.12);
+  if(k==="coin"){ [2200,2600,3000,2600,3200].forEach((f,i)=>tone(f,i*.05,.14,"square",.07)); }
+  if(k==="smash"){ tone(90,0,.3,"sawtooth",.2); tone(60,.1,.4,"square",.15); }
+}
+
+/* ===== UI-утилиты ===== */
+let tt;
+function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("on"),1800); }
+function stats(){
+  const p=P()&&P().live?P():null;
+  const sh=p?p.shards:(PROFILE?PROFILE.shards:0);
+  const dc=p?p.dec:(PROFILE?PROFILE.behavior:10000);
+  $("gold").textContent=p?p.gold.toLocaleString("ru"):0;
+  $("shards").textContent=Number(sh||0).toLocaleString("ru");
+  $("dec").textContent=Number(dc??10000).toLocaleString("ru");
+  syncSelf();
+}
+function banner(stage){ const t=$("turn"); if(S.phase==="party"){ t.style.display="none"; return; } t.style.display="block"; t.innerHTML=`Ход: Игрок ${S.turn+1}<small>${stage}</small>`; }
+function show(id){ document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id)); window.scrollTo(0,0); }
+function esc(t){ return String(t).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m])); }
+function say(scope,who,text,cls,item){
+  const c=$("chat"), d=document.createElement("div"); d.className="lg "+cls;
+  const t=S.team.find(x=>x.hero && (who===x.name || who.startsWith(x.name+" ")));
+  const ic=t&&hero(t.hero) ? heroImg(hero(t.hero),false) : `<span>${cls==="en"?"👹":"💬"}</span>`;
+  d.innerHTML=`<span class="ic">${ic}</span><div class="tx"><b>${esc(who)}</b><small>${scope==="команда"?"командный чат":"общий чат"}</small>${esc(text)}</div>`+(item&&ITEMS[item]?`<span class="ic it2">${itemImg(item,false)}</span>`:"");
+  c.appendChild(d); while(c.children.length>60) c.removeChild(c.firstChild); c.scrollTop=c.scrollHeight;
+}
+const bots = () => S.team.filter(t=>!t.live);
+const ENEMY=["Мидер_Шторм","Рубик_Вард","Эйс_Сурен"];
+const BOT_SAY=["Кто сказал «ГГ» на 15-й минуте?","Фармим лес, потом решим.","Дайте, пожалуйста, бкб, иначе гг.","Пингую — не вижу реакции.","Я бы сыграл лучше, но у нас такая команда."];
+const ENEMY_SAY=["Ізі катка.","Вы вообще это собирали?","Удали игру, пока не поздно.","Кто вас драфтил?","Мейн-стрим-тактика: «беги»."];
+const LOSS_SAY=["%p, ты слил линию. Репорт.","Опять %p на лане сидит, как на афк.","%p, нужен был вард, а не твои слёзы.","Гг, %p: ты лишил нас темпа.","Передай %p, что тут не тренировка."];
+
+/* ===== Драфт ===== */
+function draftAll(){
+  $("tabs").innerHTML = Object.keys(ATTRS).map(k=>`<button class="tab ${k} ${S.tab===k?"on":""}" style="--c:${ATTRS[k].c}" data-t="${k}">${ATTRS[k].n}</button>`).join("");
+  const lp=lpNow();
+  $("tabs").style.display=lp?"none":""; $("q").parentElement.style.display=lp?"none":"";
+  renderGrid(); renderPicked(); banner(lp?"Low Priority · Single Draft: выбери 1 из 3":"выбери героя");
+}
+const lpNow = () => !!(S.lp && S.phase==="draft" && S.turn===0);
+function renderGrid(){
+  const q=S.q.trim().toLowerCase(), used=S.team.map(t=>t.hero);
+  const pk=S.team.filter(t=>t.hero).map(t=>hero(t.hero)), needD=!pk.some(x=>(x.rl||"").includes("D")), needC=!pk.some(x=>(x.rl||"").includes("C"));
+  const list = lpNow() ? HEROES.filter(h=>S.lpOffer.includes(h.slug)) : HEROES.filter(h=>h.attr===S.tab && (!q || h.name.toLowerCase().includes(q) || h.ru.toLowerCase().includes(q)));
+  $("heroGrid").innerHTML = list.map(h=>{
+    const sel=used.includes(h.slug), rl=h.rl||"", rec=plusOn()&&!sel&&((needD&&rl.includes("D"))||(needC&&rl.includes("C")));
+    const mk0 = (S.meta && SET.badges)||plusOn() ? (h.meta==="S"?"🔥":h.meta==="C"?"💀":"") : "", mk = mk0+(rec?"✦":"");
+    return `<button class="hero h-${h.attr} ${sel?"sel":""} ${rec?"rec":""}" style="--c:${ATTRS[h.attr].c}" data-h="${h.slug}" title="${h.wr!=null?h.wr.toFixed(1)+"% винрейт":h.name}" ${sel?"disabled":""}>${heroImg(h,true)}${mk?`<span class="mk">${mk}</span>`:""}<span class="nm">${h.name}</span></button>`;
+  }).join("") || `<p class="dim">Никого не найдено. Очисти поиск.</p>`;
+  $("cnt").textContent=`Пик: ${Math.min(S.turn+1,S.size)}/${S.size}`;
+}
+function teamHtml(withRole){
+  return S.team.map((t,i)=>{
+    const h=t.hero&&hero(t.hero);
+    const tag=(t.live?"И"+(i+1):"🤖")+(withRole&&t.role>=0?" "+RS[t.role]:"");
+    if(!h) return `<div class="slot">${t.live?"?":"🤖"}</div>`;
+    const undo = !withRole && t.live && i===S.turn-1 ? ` data-un="${i}"` : "";
+    return `<button class="slot ${withRole&&i===S.turn?"cur":""} ${!withRole&&i===S.flash?"flash":""}"${undo} title="${h.name}">${heroImg(h,false)}<span class="tag">${tag}</span></button>`;
+  }).join("");
+}
+function renderPicked(){ $("picked").innerHTML=teamHtml(false); S.flash=-1; }
+
+/* ===== Роли ===== */
+function renderRoles(){
+  const p=P(), h=hero(p.hero), taken=S.team.map(t=>t.role);
+  $("laneHero").innerHTML=`${heroImg(h,false)}<div><b>${p.name}</b><br>${h.name}<br><span class="dim">Выбери линию и роль</span></div>`;
+  $("roleBtns").innerHTML=ROLES.map((r,i)=>`<button class="btn" data-r="${i}" ${taken.includes(i)?"disabled":""}>${r}</button>`).join("");
+  banner("расстановка по линиям");
+}
+function pickBot(role){
+  const used=S.team.map(t=>t.hero).concat(S.enemy);
+  const pool=HEROES.filter(h=>!used.includes(h.slug)&&PREF[role].includes(h.attr))
+    .map(h=>({h,sc:MV[h.meta]+Math.random()*2+(PREF[role][0]===h.attr?1:0)})).sort((a,b)=>b.sc-a.sc);
+  return pool[0].h.slug;
+}
+function fillBots(){
+  const free=[0,1,2,3,4].filter(r=>!S.team.some(t=>t.role===r));
+  S.team.filter(t=>!t.live).forEach(b=>{ b.role=free.shift(); b.hero=pickBot(b.role); b.bi=0; b.plan=buildPlan(b.role); });
+}
+
+/* ===== Полоса шанса на победу (Radiant vs Dire) ===== */
+const wbarHtml = id => `<div class="wbar" id="${id}"><i style="width:50%"></i><b style="width:50%"></b><span class="wl">Radiant 50%</span><span class="wr">50% Dire</span></div>`;
+function setWbar(id,win){ const w=$(id); if(!w||!w.children||w.children.length<4) return; w.children[0].style.width=win+"%"; w.children[1].style.width=(100-win)+"%"; w.children[2].textContent="Radiant "+win+"%"; w.children[3].textContent=(100-win)+"% Dire"; }
+const curWin = () => Math.max(25,Math.min(75,S.win0+S.wins*4-(S.fights-S.wins)*4));
+
+/* ===== Сканер драфта ===== */
+function pickEnemy(){ S.enemy=[]; for(let r=0;r<5;r++) S.enemy.push(pickBot(r)); }
+function tstat(slugs){
+  let D=0,I=0,C=0,N=0,E=0,P=0,m=0;
+  slugs.forEach(sl=>{ const h=hero(sl), r=h.rl||""; if(r.includes("D"))D++; if(r.includes("I"))I++; if(r.includes("C"))C++; if(r.includes("N"))N++; if(r.includes("E"))E++; if(r.includes("P"))P++; m+=MV[h.meta]; });
+  return {D:D,I:I,C:C,m:m, ctrl:Math.min(100,D*24+I*10), late:Math.min(100,C*26+N*5+m*3), tempo:Math.min(100,E*14+I*10+N*8+P*8+D*4)};
+}
+function showScan(){
+  S.phase="scan";
+  const a=tstat(S.team.map(t=>t.hero)), e=tstat(S.enemy);
+  const win=Math.max(30,Math.min(70,Math.round(50+((a.ctrl+a.late+a.tempo)-(e.ctrl+e.late+e.tempo))*0.12+(a.m-e.m)*1.5)));
+  const row=(n,x,y)=>{ const t=(x+y)||1; return `<div class="cmp">${n}<div class="bar"><i style="width:${x/t*100}%"></i><b style="width:${y/t*100}%"></b></div><small class="dim">Вы ${x} vs ${y} Враги</small></div>`; };
+  let c;
+  if(a.C>=4 && a.D===0) c=`Тренер: ${a.C>=5?"пять":"почти пять"} керри и ни одного стана? Это не драфт, а клуб любителей фарма. Репорт самим себе заранее.`;
+  else if(a.D===0) c="Тренер: ни одного стана. Врагов будем останавливать вежливыми просьбами.";
+  else if(win>=58) c="Тренер: драфт огонь. Главное — не слить его на лайне.";
+  else if(win<=42) c="Тренер: у врага драфт сильнее. Зато у вас есть осколки Dota Plus.";
+  else c="Тренер: ровно. Победит тот, кто меньше нажмёт паузу.";
+  $("scanBody").innerHTML=`<h3>Сканер драфта</h3>`+wbarHtml("sbar")+row("Контроль (станы)",a.ctrl,e.ctrl)+row("Урон в лейте",a.late,e.late)+row("Темп",a.tempo,e.tempo)+
+    `<p class="dim">Вы: ${S.team.map(t=>hero(t.hero).name).join(", ")}<br>Враги: ${S.enemy.map(x=>hero(x).name).join(", ")}</p>`;
+  $("coach").textContent=c; S.win0=win; $("scan").classList.add("on"); setTimeout(()=>setWbar("sbar",win),150);
+}
+$("scanGo").onclick=()=>{ $("scan").classList.remove("on"); startMatch(); };
+
+/* ===== Крафт и покупки ===== */
+function craft(inv,g){
+  const made=[]; let changed=true; g.paid=0;
+  while(changed){
+    changed=false;
+    for(const it of RLIST){
+      if(it.rcost>g.gold) continue;
+      const copy=inv.slice(); let ok=true;
+      for(const part of it.parts){ const i=copy.indexOf(part); if(i<0){ ok=false; break; } copy.splice(i,1); }
+      if(ok){ inv.length=0; copy.forEach(x=>inv.push(x)); inv.push(it.k); g.gold-=it.rcost; g.paid+=it.rcost; made.push(it.k); changed=true; break; }
+    }
+  }
+  return made;
+}
+function tryCraft(p){ const n=p.inv.slice(), g={gold:p.gold}, made=craft(n,g); if(made.length){ p.inv=n; p.gold=g.gold; } return {made:made,paid:g.paid}; }
+function craftMsg(p,made,paid){
+  if(!made.length) return;
+  sfx("craft"); sfx("coin");
+  const nm=made.map(iname).join(", ");
+  toast(paid ? `Собрано с учетом рецепта: ${nm} (−${paid}g)` : "Собрано: "+nm);
+  say("команда",p.name,`собрал ${nm}`+(paid?` (рецепт −${paid}g)`:""),"sys",made[made.length-1]);
+}
+function renderQB(){
+  const box=$("qb"), k=S.qb, p=P();
+  if(!k || !ITEMS[k] || !p){ box.innerHTML='<span class="dim">Quick Buy: тапни по составному артефакту (⚒) в магазине, чтобы закрепить его.</span>'; return; }
+  const it=ITEMS[k], have=p.inv.slice();
+  const cells=it.parts.map(c=>{ const i=have.indexOf(c), own=i>=0; if(own) have.splice(i,1);
+    return `<button class="it ${own?"own":""}" style="--c:${icolor(c)}" data-qp="${c}" ${own?"disabled":""}>${itemImg(c,false)}<span>${iname(c)}</span><small>${own?"✓ есть":icost(c)+"g"+(ITEMS[c].parts?" ⚒":"")}</small></button>`; }).join("");
+  const rec = it.rcost ? `<div class="dim" style="margin-top:6px">+ скрытый рецепт ${it.rcost}g — спишется при сборке</div>` : "";
+  box.innerHTML=`<div class="qbh"><b>Quick Buy:</b> ${it.name} · ${it.cost}g
+    ${S.qbStack.length?'<button class="btn sm" data-qback="1">← Назад</button>':''}
+    <button class="btn sm" data-qfull="${k}">Купить целиком</button><button class="btn sm" data-qx="1">✕</button></div><div class="qbg">${cells}</div>${rec}`;
+}
+function renderShop(){
+  const q=S.iq.trim().toLowerCase();
+  let l=Object.values(ITEMS);
+  l = q ? l.filter(i=>i.name.toLowerCase().includes(q)) : l.filter(i=>shopTab(i)===S.shop);
+  l=l.sort((a,b)=>a.cost-b.cost).slice(0,150);
+  $("shop").innerHTML = l.map(i=>`<button class="it" style="--c:${icolor(i.k)}" data-b="${i.k}">${itemImg(i.k,true)}<span>${i.name}</span><small>${i.cost}g${i.parts?" ⚒":""}</small></button>`).join("") || `<p class="dim">Ничего не найдено.</p>`;
+}
+function renderInv(fresh){
+  const p=P(); let h="";
+  for(let i=0;i<6;i++){ const s=p.inv[i]; h+= s?`<button class="slot itm ${fresh&&i===p.inv.length-1?"new":""}" data-s="${i}">${itemImg(s)}</button>`:`<div class="slot itm"></div>`; }
+  $("inv").innerHTML=h; renderQB(); renderTracker();
+}
+function renderMatch(fresh){
+  setWbar("mbar",curWin());
+  const cr=tryCraft(P()); craftMsg(P(),cr.made,cr.paid);
+  $("teamRow").innerHTML=teamHtml(true); renderShop(); renderInv(fresh); stats();
+  const last=S.turn>=S.size-1;
+  $("endTurn").textContent=last?"Закончить раунд":"Закончить ход";
+  banner(`закуп · раунд ${S.round}/${R_MAX}`);
+}
+function penalty(p,n,why){
+  p.dec=Math.max(0,p.dec-n); p.shards+=50; p.cringe++; sfx("shard"); stats();
+  say("все",p.name,"получил +50 осколков Dota Plus за "+why,"sys");
+  say("все",rnd(ENEMY),rnd(ENEMY_SAY),"en");
+}
+function buy(s){
+  const p=P(), c=icost(s);
+  if(p.gold<c){ sfx("err"); toast("Не хватает золота: нужно "+c+"g"); return; }
+  const next=p.inv.concat([s]), tmp={gold:p.gold-c}, made=craft(next,tmp);
+  if(next.length>6){ sfx("err"); toast("Инвентарь переполнен — продай слот"); return; }
+  const dup=p.inv.includes(s)&&icost(s)>=2000;
+  p.gold=tmp.gold; p.inv=next; pushProfile({});
+  if(made.length){ craftMsg(p,made,tmp.paid); if(made.includes(S.qb)){ S.qb=null; S.qbStack=[]; } } else sfx("buy");
+  renderInv(true); stats();
+  say("команда",p.name,"купил "+iname(s)+" (−"+c+"g)","tm",s);
+  if(s==="shadow_amulet") penalty(p,150,"кринжовый закуп: Shadow Amulet");
+  else if(dup) penalty(p,200,"дубликат: "+iname(s));
+}
+function sell(i){
+  const p=P(), s=p.inv[i]; if(!s) return;
+  p.gold+=Math.floor(icost(s)/2); p.inv.splice(i,1); sfx("buy"); renderInv(false); stats();
+  toast("Продано: "+iname(s));
+}
+function botBuy(b,q){
+  const list=b.plan||[], r0=tryCraft(b);
+  if(r0.made.length && !q) say("команда",b.name+" ("+ROLES[b.role]+")","собрал "+r0.made.map(iname).join(", "),"tm",r0.made[r0.made.length-1]);
+  while(b.bi<list.length){
+    const s=list[b.bi]; if(b.gold<icost(s)) break;
+    const next=b.inv.concat([s]), tmp={gold:b.gold-icost(s)}, made=craft(next,tmp);
+    if(next.length>6) break;
+    b.gold=tmp.gold; b.inv=next; b.bi++;
+    if(q) continue;
+    if(made.length) say("команда",b.name+" ("+ROLES[b.role]+")","собрал "+made.map(iname).join(", "),"tm",made[made.length-1]);
+    else if(icost(s)>=1000) say("команда",b.name+" ("+ROLES[b.role]+")","купил "+iname(s),"tm",s);
+  }
+}
+
+/* ===== Тактическая карта ===== */
+const LN_TOP=[[62,338],[42,270],[38,160],[48,80],[100,45],[200,38],[300,45],[338,62]];
+const refl=p=>[400-p[1],400-p[0]];
+const LPTS=[LN_TOP,[[62,338],[338,62]],LN_TOP.map(refl)];
+const LNAME=["Верхняя","Средняя","Нижняя"];
+const LCUM=LPTS.map(pts=>{ const c=[0]; for(let i=1;i<pts.length;i++) c.push(c[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])); return c; });
+function lanePt(l,t){
+  const pts=LPTS[l], cum=LCUM[l], d=Math.max(0,Math.min(1,t))*cum[cum.length-1];
+  let i=1; while(i<cum.length-1 && cum[i]<d) i++;
+  const k=(d-cum[i-1])/((cum[i]-cum[i-1])||1);
+  return [pts[i-1][0]+(pts[i][0]-pts[i-1][0])*k, pts[i-1][1]+(pts[i][1]-pts[i-1][1])*k];
+}
+const TW_T={R:[.30,.19,.09],D:[.70,.81,.91]};
+const R_LANE=[2,1,0,0,2], D_LANE=[0,1,2,2,0];
+const PIT=[132,132], STAGES=["Лайнинг","Мидгейм","Лейт"];
+const gameMin=()=>(S.round-1)*5+Math.min(4.9,S.tick*.15);
+const stageOf=m=>m<10?0:m<25?1:2;
+const LVF=[.72,.75,.68,.55,.5];
+const lvl=t=>Math.min(30,1+Math.floor(gameMin()*LVF[t.role]+t.k*.4));
+const nwOf=t=>t.gold+worth(t);
+function pushLane(rad){ const en=rad?"D":"R"; let best=1,bv=9; for(let l=0;l<3;l++){ const c=S.tw[en][l].filter(Boolean).length; if(c<bv||(c===bv&&Math.random()<.3)){ bv=c; best=l; } } return best; }
+function pushPt(rad){
+  const en=rad?"D":"R", l=rad?S.pl.R:S.pl.D, i=S.tw[en][l].indexOf(1);
+  return lanePt(l, i<0 ? (rad?.93:.07) : TW_T[en][i]+(rad?-.05:.05));
+}
+const ring=(c,k,n,r)=>{ const a=2*Math.PI*k/n; return [c[0]+Math.cos(a)*r, c[1]+Math.sin(a)*r]; };
+function initMapState(){
+  S.tw={R:[[1,1,1],[1,1,1],[1,1,1]],D:[[1,1,1],[1,1,1],[1,1,1]]};
+  S.anc={R:100,D:100}; S.tick=0; S.mapEv=null; S.rosh=0; S.L=[0,0,0]; S.over=null; S.pl={R:1,D:1};
+  S.team.forEach(t=>{ t.k=0; t.d=0; t.a=0; });
+  S.foe=S.enemy.map((sl,i)=>({name:"Враг "+(i+1),live:false,hero:sl,role:i,gold:3000,inv:[],bi:0,plan:buildPlan(i),k:0,d:0,a:0}));
+  S.foe.forEach(f=>botBuy(f,true));
+}
+function mapTargets(){
+  const m=gameMin(), st=stageOf(m), ev=S.mapEv, out=[];
+  const adv=Math.max(-1,Math.min(1,(S.wins-(S.fights-S.wins))/4));
+  for(let i=0;i<10;i++){
+    const rad=i<5, r=i%5, j=Math.sin(S.tick*.8+i*1.9)*3, j2=Math.cos(S.tick*.6+i*2.3)*3;
+    let pt;
+    if(ev && ev.type==="fight") pt=ring(lanePt(ev.lane,.5),i,10,16);
+    else if(ev && ev.type==="rosh" && ev.rad===rad) pt=ring(PIT,r,5,15);
+    else if(st===2) pt=ring(pushPt(rad),r,5,13);
+    else {
+      let l=(rad?R_LANE:D_LANE)[r];
+      if(st===1 && r>=3) l=(r+Math.floor(S.tick/9))%3;
+      const sh=S.L[l]*.06+(st===1?adv*.05:0), t=(rad?.40:.60)+sh+(rad?-1:1)*(r%2)*.03;
+      pt=lanePt(l,t);
+    }
+    out.push([pt[0]+j,pt[1]+j2]);
+  }
+  return out;
+}
+function heroMarker(t,i,pos){
+  const h=hero(t.hero), col=ATTRS[h.attr].c, ini=h.name.replace(/[^A-Za-z]/g,"").slice(0,2);
+  return `<g class="hm ${i<5?"rd":"dr"} ${t.live?"lv":""}" id="hm${i}" style="transform:translate(${pos[0].toFixed(1)}px,${pos[1].toFixed(1)}px)"><title>${esc(h.name)}</title><circle class="ring" r="12.5"/><circle r="10" fill="${col}"/><text class="ini" y="3" text-anchor="middle">${esc(ini)}</text><image href="${heroUrl(h)}" x="-10" y="-10" width="20" height="20" clip-path="url(#hclip)" preserveAspectRatio="xMidYMin slice"/>${t.live?`<text class="pn" y="-15" text-anchor="middle">${esc(t.name.replace("Игрок ","И"))}</text>`:""}</g>`;
+}
+function renderMap(){
+  const poly=p=>p.map(q=>q.join(",")).join(" ");
+  const lanes=LPTS.map(p=>`<polyline points="${poly(p)}" fill="none" stroke="#6b5a38" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/><polyline points="${poly(p)}" fill="none" stroke="#a89258" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round" opacity=".7"/>`).join("");
+  const jg=[[100,255],[138,215],[205,295],[255,322],[80,195]].flatMap(p=>[p,[p[1],p[0]]]).map(p=>`<g fill="#17402a"><circle cx="${p[0]}" cy="${p[1]}" r="20" opacity=".9"/><circle cx="${p[0]+11}" cy="${p[1]-8}" r="12" opacity=".8"/><circle cx="${p[0]-10}" cy="${p[1]+9}" r="11" opacity=".8"/></g><circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#d1ab5c"/>`).join("");
+  let tw=""; ["R","D"].forEach(tm=>{ for(let l=0;l<3;l++) for(let k=0;k<3;k++){ const p=lanePt(l,TW_T[tm][k]); tw+=`<g class="tw ${tm}" id="tw-${tm}${l}${k}" transform="translate(${p[0].toFixed(1)},${p[1].toFixed(1)})"><rect x="-6" y="-6" width="12" height="12" rx="2"/><text y="2.6" text-anchor="middle">${k+1}</text></g>`; } });
+  const anc=(tm,x,y)=>`<g class="anc ${tm}" id="anc-${tm}" transform="translate(${x},${y})"><polygon points="0,-18 16,-9 16,9 0,18 -16,9 -16,-9"/><text y="3.5" text-anchor="middle">${tm}</text></g>`;
+  const tg=mapTargets(), marks=S.team.concat(S.foe).map((t,i)=>heroMarker(t,i,tg[i])).join("");
+  $("mapbox").innerHTML=`<svg id="map" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Тактическая карта Dota 2">
+    <defs><clipPath id="hclip"><circle r="10"/></clipPath>
+      <radialGradient id="gR"><stop offset="0" stop-color="#2fd27a" stop-opacity=".5"/><stop offset="1" stop-color="#2fd27a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gD"><stop offset="0" stop-color="#e0483e" stop-opacity=".5"/><stop offset="1" stop-color="#e0483e" stop-opacity="0"/></radialGradient></defs>
+    <rect width="400" height="400" fill="#10241a"/>
+    <path d="M-5,-5 C110,90 150,150 200,200 C250,250 290,310 405,405" fill="none" stroke="#1b4f7a" stroke-width="34"/>
+    <path d="M-5,-5 C110,90 150,150 200,200 C250,250 290,310 405,405" fill="none" stroke="#2b78b0" stroke-width="20" opacity=".7"/>
+    ${jg}${lanes}
+    <circle cx="62" cy="338" r="78" fill="url(#gR)"/><circle cx="338" cy="62" r="78" fill="url(#gD)"/>
+    <g id="pit" transform="translate(${PIT[0]},${PIT[1]})"><circle r="14" fill="#2a1a12" stroke="#c89b3c" stroke-width="2"/><text y="4" text-anchor="middle" font-size="12">🐉</text><text class="maplbl" y="27" text-anchor="middle">Рошан</text></g>
+    <text class="maplbl" x="12" y="392">Radiant</text><text class="maplbl" x="388" y="16" text-anchor="end">Dire</text>
+    ${tw}${anc("R",62,338)}${anc("D",338,62)}${marks}</svg>`;
+  const mb=$("mapbox");
+  if(mb.querySelectorAll) mb.querySelectorAll("image").forEach(im=>im.addEventListener("error",()=>{
+    const u=im.getAttribute("href")||"";
+    if(!im.dataset.f && u.indexOf("cdn.akamai.steamstatic.com")>-1){ im.dataset.f="1"; im.setAttribute("href",u.replace("cdn.akamai.steamstatic.com","cdn.cloudflare.steamstatic.com")); } else im.remove();
+  }));
+}
+function updateMap(){
+  const m=gameMin(), tg=mapTargets();
+  tg.forEach((p,i)=>{ const e=document.getElementById("hm"+i); if(e) e.style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`; });
+  ["R","D"].forEach(tm=>{
+    for(let l=0;l<3;l++) for(let k=0;k<3;k++){ const e=document.getElementById(`tw-${tm}${l}${k}`); if(e) e.classList.toggle("down",!S.tw[tm][l][k]); }
+    const a=document.getElementById("anc-"+tm); if(a){ a.classList.toggle("down",S.anc[tm]<=0); a.style.opacity=(.4+S.anc[tm]*.006).toFixed(2); }
+  });
+  const mm=Math.floor(m), ss=Math.floor((m-mm)*60);
+  $("mapClock").textContent=`${mm}:${String(ss).padStart(2,"0")}`; $("mapStage").textContent=STAGES[stageOf(m)];
+  const pit=document.getElementById("pit"); if(pit) pit.classList.toggle("hot",!!(S.mapEv&&S.mapEv.type==="rosh"));
+}
+function mapTick(){
+  if(S.phase!=="match") return;
+  S.tick++;
+  if(S.mapEv && S.tick>=S.mapEv.until) S.mapEv = S.mapEv.next ? Object.assign({},S.mapEv.next,{until:S.tick+9}) : null;
+  updateMap();
+  if(S.tick%12===0) renderTracker();
+}
+function killTower(team,lane){
+  const arr=S.tw[team][lane], i=arr.indexOf(1), side=team==="R"?"Radiant":"Dire";
+  if(i>=0){
+    arr[i]=0; say("все","Система",`Вышка ${side} T${i+1} (${LNAME[lane]}) уничтожена`,"sys");
+    if(team==="D") S.team.filter(t=>t.live).forEach(p=>p.gold+=120);
+  } else {
+    S.anc[team]=Math.max(0,S.anc[team]-50); say("все","Система",`Древний ${side} под ударом: осталось ${S.anc[team]}%`,"sys");
+    if(S.anc[team]<=0) S.over=team;
+  }
+}
+function scoreFight(win){
+  const W=win?S.team:S.foe, Lz=win?S.foe:S.team, kills=2+Math.floor(Math.random()*4);
+  Lz.slice().sort(()=>Math.random()-.5).slice(0,Math.min(5,kills)).forEach(v=>{
+    v.d++; const k=rnd(W); k.k++; W.forEach(x=>{ if(x!==k && Math.random()<.5) x.a++; });
+  });
+}
+function mapAfterFight(win){
+  scoreFight(win);
+  const st=stageOf(S.round*5), lane=st===2 ? (win?S.pl.R:S.pl.D) : Math.floor(Math.random()*3);
+  if(S.round>=2) killTower(win?"D":"R",lane);
+  let ev={type:"fight",lane:lane,until:5};
+  if(S.round*5>=20 && S.rosh<3 && Math.random()<.55){
+    S.rosh++; ev.next={type:"rosh",rad:win};
+    say("все","Система",`Рошан убит: Аегис у ${win?"Radiant":"Dire"}`,"sys");
+    if(win) S.team.filter(t=>t.live).forEach(p=>p.gold+=250);
+  }
+  S.mapEv=ev;
+}
+
+/* ===== Трекер персонажей (Tab-таблица) ===== */
+function renderTracker(){
+  const box=$("tracker"); if(!box || !S.foe || !S.foe.length) return;
+  const row=(t,i)=>{
+    const h=hero(t.hero), its=[];
+    for(let k=0;k<6;k++) its.push(t.inv[k] && ITEMS[t.inv[k]] ? `<span class="mi" title="${esc(iname(t.inv[k]))}">${itemImg(t.inv[k],true)}</span>` : `<span class="mi"></span>`);
+    return `<div class="tr ${t.live?"me":""}"><span class="hi" title="${esc(h.name)} · ${ROLES[t.role]}">${heroImg(h,true)}</span><span class="lv">${lvl(t)}</span><span class="kda">${t.k}/${t.d}/${t.a}</span><span class="nw">${(nwOf(t)/1000).toFixed(1)}k</span><span class="its">${its.join("")}</span>${i===0?"<span></span>":`<button class="rb" data-rate="${i}" title="Похвалить / репорт">⚑</button>`}</div>`;
+  };
+  const head=(n,cls,arr)=>`<div class="th ${cls}"><b>${n}</b><span>${arr.reduce((a,t)=>a+t.k,0)} убийств · ${(arr.reduce((a,t)=>a+nwOf(t),0)/1000).toFixed(1)}k</span></div>`;
+  box.innerHTML=`<div class="tr hd"><span></span><span>Ур.</span><span>K/D/A</span><span>NW</span><span>Предметы</span><span></span></div>`+head("Radiant","rd",S.team)+S.team.map((t,i)=>row(t,i)).join("")+head("Dire","dr",S.foe)+S.foe.map((t,i)=>row(t,i+5)).join("");
+}
+
+/* ===== Раунды ===== */
+function endTurn(){
+  sfx("click");
+  if(S.turn<S.size-1){ S.turn++; renderMatch(false); toast("Ход: Игрок "+(S.turn+1)); return; }
+  endRound();
+}
+function endRound(){
+  const live=S.team.filter(t=>t.live);
+  bots().forEach(b=>{ b.gold+=500+S.round*90; botBuy(b); });
+  S.foe.forEach(f=>{ f.gold+=500+S.round*90; botBuy(f,true); });
+  live.forEach(p=>{
+    const h=hero(p.hero), pr=.4+({S:.15,A:.08,B:.02,C:-.08})[h.meta]+Math.min(worth(p)/20000,.2);
+    if(Math.random()<pr){ p.gold+=300; S.L[R_LANE[p.role]]=Math.min(1,S.L[R_LANE[p.role]]+.5); if(Math.random()<.5) p.k++; say("все","Система",`${p.name} выиграл линию (${ROLES[p.role]}) +300g`,"sys"); }
+    else {
+      p.lost++; p.d++; rnd(S.foe).k++; S.L[R_LANE[p.role]]=Math.max(-1,S.L[R_LANE[p.role]]-.5); penalty(p,100,"проигранная линия");
+      const b=bots();
+      if(b.length) say("команда",rnd(b).name,rnd(LOSS_SAY).replace("%p",p.name+" ("+ROLES[p.role]+")"),"tm");
+      else say("все",rnd(ENEMY),`${p.name}, ты слил линию. Ez.`,"en");
+    }
+  });
+  S.fights++;
+  const avg=S.team.reduce((a,t)=>a+worth(t),0)/5, mavg=S.team.reduce((a,t)=>a+MV[hero(t.hero).meta],0)/5;
+  const win=Math.random()<Math.max(.2,Math.min(.85,.3+Math.min(avg/10000,.35)+mavg*.05));
+  if(win){ S.wins++; live.forEach(p=>p.gold+=600); sfx("buy"); say("все","Система","Тимфайт выигран! +600g всем живым игрокам","sys"); }
+  else { live.forEach(p=>penalty(p,150,"слитый тимфайт")); say("команда",rnd(bots().concat(live)).name,"Кто зашёл первым? Репорт.","tm"); }
+  mapAfterFight(win); pushProfile({current_hero:myHero()});
+  if(S.over || S.round>=R_MAX){ finishGame(); return; }
+  S.round++; S.tick=0; S.turn=0; S.team.forEach(t=>t.farmed=false);
+  S.pl={R:pushLane(true),D:pushLane(false)}; updateMap();
+  renderMatch(false); toast("Раунд "+S.round+": Ход Игрока 1");
+}
+
+/* ===== Кнопки действий ===== */
+$("farm").onclick=()=>{ const p=P(); if(p.farmed){ toast("В этом ходу уже фармил"); sfx("err"); return; } p.farmed=true; p.gold+=400; sfx("buy"); const cr=tryCraft(p); craftMsg(p,cr.made,cr.paid); renderInv(!!cr.made.length); stats(); const b=bots(); if(b.length) say("команда",rnd(b).name,rnd(BOT_SAY),"tm"); };
+$("pause").onclick=()=>{
+  const p=P(); sfx("click"); p.dec=Math.max(0,p.dec-100); stats();
+  say("все",p.name,"поставил игру на паузу","sys");
+  let n=0; const iv=setInterval(()=>{ say("все",p.name,"? ".repeat(1+n),"al"); if(++n>=5){ clearInterval(iv); say("все",rnd(ENEMY),"Пауза из-за тебя, а не ради игры.","en"); } },280);
+};
+$("tip").onclick=()=>{
+  const p=P(); if(p.shards<50){ sfx("err"); toast("Нужно 50 осколков Dota Plus"); return; }
+  p.shards-=50; sfx("shard"); stats();
+  say("все",p.name,"типнул "+rnd(ENEMY)+": «Спасибо за нубский закуп, лови чаевые!»","al");
+  say("все",rnd(ENEMY),"Ты типнул, чтобы я заплакал? Работает.","en");
+};
+$("smash").onclick=()=>{
+  const p=P(); if(!p.inv.length){ toast("Нечего разбивать"); return; }
+  p.inv=["shadow_amulet"]; sfx("smash"); p.dec=Math.max(0,p.dec-500); p.shards+=50; p.cringe++; renderInv(true); stats();
+  say("все",p.name,"разбил шмотки и встал в Амулет. Невидимый и счастливый.","al");
+  say("все",rnd(ENEMY),"Он забаррикадировался в амулете! Репорт.","en"); sfx("shard");
+};
+$("endTurn").onclick=endTurn;
+$("finish").onclick=finishGame;
+
+/* ===== Итоги и шеринг ===== */
+const RANKS=[["Рекрут","🪖"],["Страж","🛡️"],["Рыцарь","⚔️"],["Герой","🦸"],["Легенда","🏆"],["Властелин","👑"],["Божество","🌟"],["Титан","💎"]];
+const MMR_STEPS=[0,770,1540,2310,3080,3850,4620,5420];
+function result(p){
+  const sc=Math.round(Math.min(1,p.dec/10000)*50 + MV[hero(p.hero).meta]/3*30 + Math.min(1,worth(p)/20000)*20);
+  const own=p===S.team[0] && PROFILE, mmr=own?PROFILE.mmr:Math.round(800+sc*70);
+  let ri=Math.min(7,Math.floor(sc/12.5)); if(own){ ri=0; MMR_STEPS.forEach((v,i)=>{ if(mmr>=v) ri=i; }); }
+  return {sc:sc, r:RANKS[ri], mmr:mmr};
+}
+function summary(){
+  return S.team.filter(t=>t.live).map(p=>{ const r=result(p); return `${r.r[1]} ${p.name} (${hero(p.hero).name}, ${ROLES[p.role]}): ${r.r[0]}, ${r.sc} очк., ММР ${r.mmr}, порядочность ${p.dec}, осколки ${p.shards}`; });
+}
+function finishGame(){
+  clearInterval(S.bot); clearInterval(S.mapTimer);
+  if(S.lp && PROFILE){ pushProfile({lp_games:Math.max(0,(PROFILE.lp_games||0)-1),current_hero:null}); S.lp=false; cloudLabel(); } else pushProfile({current_hero:null});
+  $("mList").innerHTML=S.team.filter(t=>t.live).map(p=>{ const r=result(p);
+    return `<div class="res"><span class="m">${r.r[1]}</span><div><b>${p.name}</b> · ${hero(p.hero).name} · ${ROLES[p.role]}<br>${r.r[0]}, ${r.sc} очк. · ММР ${r.mmr} · порядочность ${p.dec.toLocaleString("ru")} · 💎${p.shards}</div></div>`; }).join("")+`<div class="sec">Оценить игроков</div><div class="rl">${roster().map((t,i)=>i===0?"":`<button class="btn sm" data-rate="${i}">${esc(t.name)}</button>`).join("")}</div>`;
+  $("mText").textContent=(S.over?(S.over==="D"?"Победа Radiant: Древний Dire разрушен. ":"Поражение: Древний Radiant разрушен. "):"")+`Тимфайтов выиграно: ${S.wins}/${S.fights}. Раундов сыграно: ${Math.min(S.round,R_MAX)}.`;
+  $("modal").classList.add("on");
+}
+$("share").onclick=()=>{
+  const text="Разбор партии в Dota 2 Draft & Macro Simulator:\n"+summary().join("\n");
+  const url=location.href.startsWith("http")?location.href:"https://t.me";
+  if(tg && tg.openTelegramLink){ tg.openTelegramLink("https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(text)); }
+  else if(navigator.share){ navigator.share({title:"Разбор партии",text:text,url:url}).catch(()=>{}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(text).then(()=>toast("Разбор скопирован")).catch(()=>toast("Не удалось скопировать")); }
+  else toast("Шеринг недоступен в этом браузере");
+};
+$("again").onclick=()=>{ $("modal").classList.remove("on"); $("rate").classList.remove("on"); $("scan").classList.remove("on"); S.enemy=[]; S.qb=null; S.qbStack=[]; clearInterval(S.bot); clearInterval(S.mapTimer); S.phase="party"; S.team=[]; S.turn=0; $("chat").innerHTML=""; banner(""); stats(); show("s-party"); };
+
+/* ===== Старт партии ===== */
+async function resolveLinks(n){
+  const out=[];
+  for(let i=1;i<n;i++){
+    const el=$("lk"+(i+1)), v=el&&el.value?Number(el.value):null; let row=null;
+    if(v && SB && v!==currentUserId){
+      try{ const r=await SB.from("players").select("*").eq("tg_id",v).maybeSingle(); row=r.data||null;
+        if(!row) toast("Игрок "+(i+1)+": ID "+v+" не найден в базе"); else if(row.is_banned){ toast("Игрок "+(i+1)+" забанен и не допущен"); row=null; } }catch(e){}
+    }
+    out.push(row);
+  }
+  return out;
+}
+async function startParty(n){
+  const links=await resolveLinks(n);
+  S.enemy=[]; S.qb=null; S.qbStack=[]; S.size=n; S.turn=0; S.round=1; S.wins=0; S.fights=0; S.phase="draft"; S.tab="str"; S.q=""; S.rated={}; $("q").value="";
+  S.team=Array.from({length:5},(_,i)=>{
+    const lk=i>=1&&i<n?links[i-1]:null;
+    return {name:i<n?"Игрок "+(i+1):"Бот "+(i-n+1), live:i<n, hero:null, role:-1, gold:0,
+      shards:i===0&&PROFILE?PROFILE.shards:(lk?lk.shards:0), dec:i===0&&PROFILE?PROFILE.behavior:(lk?lk.behavior:10000),
+      tg_id:i===0?(PROFILE?PROFILE.tg_id:null):(lk?lk.tg_id:null), inv:[], cringe:0, farmed:false, lost:0, bi:0, k:0, d:0, a:0, reports:0};
+  });
+  S.lp=!!(PROFILE && PROFILE.lp_games>0);
+  S.lpOffer=S.lp?HEROES.slice().sort(()=>Math.random()-.5).slice(0,3).map(h=>h.slug):[];
+  draftAll(); stats(); show("s-draft");
+}
+function startMatch(){
+  S.phase="match"; S.turn=0; S.round=1;
+  S.team.forEach(t=>{ t.gold=3000; });
+  initMapState(); pushProfile({current_hero:myHero()});
+  bots().forEach(b=>botBuy(b));
+  $("chat").innerHTML="";
+  say("все","Система",`Матч начался. Играют ${S.size} чел. + ${5-S.size} ботов.`,"sys");
+  clearInterval(S.bot);
+  S.bot=setInterval(()=>{ const b=bots(); if(b.length&&Math.random()<.6) say("команда",rnd(b).name,rnd(BOT_SAY),"tm"); else say("все",rnd(ENEMY),rnd(ENEMY_SAY),"en"); },8000);
+  renderMap(); renderMatch(false); show("s-match"); updateMap(); clearInterval(S.mapTimer); S.mapTimer=setInterval(mapTick,1500);
+}
+
+/* ===== События ===== */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button"); if(!t) return;
+  if(!AC) sfx("click");
+  if(t.dataset.party){ startParty(+t.dataset.party); }
+  else if(t.dataset.t){ S.tab=t.dataset.t; sfx("click"); draftAll(); }
+  else if(t.dataset.h && S.phase==="draft"){
+    P().hero=t.dataset.h; S.flash=S.turn; sfx("buy"); if(S.turn===0) pushProfile({current_hero:hero(t.dataset.h).name}); S.turn++;
+    if(S.turn>=S.size){ S.turn=0; S.phase="role"; renderRoles(); show("s-lanes"); } else draftAll();
+  }
+  else if(t.dataset.un && S.phase==="draft"){ S.turn--; P().hero=null; draftAll(); }
+  else if(t.dataset.r && S.phase==="role"){
+    P().role=+t.dataset.r; sfx("buy"); S.turn++;
+    if(S.turn>=S.size){ fillBots(); pickEnemy(); showScan(); } else renderRoles();
+  }
+  else if(t.dataset.rate){ openRate(+t.dataset.rate); }
+  else if(t.dataset.tab){ $("tracker").classList.toggle("hidden"); }
+  else if(t.dataset.shop){ S.shop=t.dataset.shop; document.querySelectorAll("[data-shop]").forEach(b=>b.classList.toggle("on",b===t)); renderShop(); }
+  else if(t.dataset.b){ const k=t.dataset.b; if(ITEMS[k] && ITEMS[k].parts){ S.qb=k; S.qbStack=[]; sfx("click"); renderQB(); } else buy(k); }
+  else if(t.dataset.qp){ const c=t.dataset.qp; if(ITEMS[c].parts){ S.qbStack.push(S.qb); S.qb=c; sfx("click"); renderQB(); } else buy(c); }
+  else if(t.dataset.qfull) buy(t.dataset.qfull);
+  else if(t.dataset.qback){ S.qb=S.qbStack.pop()||null; renderQB(); }
+  else if(t.dataset.qx){ S.qb=null; S.qbStack=[]; renderQB(); }
+  else if(t.dataset.s) sell(+t.dataset.s);
+});
+$("gear").onclick=()=>{ $("setTheme").value=SET.theme; $("setCards").value=SET.cards; $("setSound").checked=SET.sound; $("setHaptic").checked=SET.haptic; $("setBadges").checked=SET.badges; $("set").classList.add("on"); };
+$("setTheme").onchange=e=>{ SET.theme=e.target.value; saveSet(); applySet(); };
+$("setCards").onchange=e=>{ SET.cards=e.target.value; saveSet(); applySet(); };
+$("setSound").onchange=e=>{ SET.sound=e.target.checked; saveSet(); if(SET.sound) sfx("buy"); };
+$("setHaptic").onchange=e=>{ SET.haptic=e.target.checked; saveSet(); haptic("click"); };
+$("setBadges").onchange=e=>{ SET.badges=e.target.checked; saveSet(); applySet(); if(S.phase==="draft") renderGrid(); };
+$("setClose").onclick=()=>$("set").classList.remove("on");
+$("setReset").onclick=async()=>{
+  if(S.phase!=="party"){ toast("Обновить базу можно на экране выбора пати"); sfx("err"); return; }
+  const r=await loadAll(true); toast("База обновлена: герои — "+r[0]+", предметы — "+r[1]); sfx("coin");
+};
+$("iq").oninput=e=>{ S.iq=e.target.value; renderShop(); };
+$("q").oninput=e=>{ S.q=e.target.value; renderGrid(); };
+$("qc").onclick=()=>{ $("q").value=""; S.q=""; renderGrid(); };
+$("metaSw").onchange=e=>{ S.meta=e.target.checked; renderGrid(); };
+async function loadAll(force){
+  const btns=[...document.querySelectorAll("[data-party]")]; btns.forEach(b=>b.disabled=true);
+  if(force){ CACHE={}; try{ localStorage.removeItem(CKEY); }catch(e){} }
+  $("dataStatus").textContent="Загрузка героев и предметов из OpenDota…";
+  const res=await Promise.all([loadHeroes(),loadItems()]);
+  $("dataStatus").textContent=`Героев: ${HEROES.length} (${res[0]}) · Предметов: ${Object.keys(ITEMS).length} (${res[1]})`;
+  btns.forEach(b=>b.disabled=false); return res;
+}
+/* ===== Репорты и похвалы ===== */
+const roster = () => S.team.concat(S.foe);
+let RATE_IDX=null;
+function openRate(i){
+  const t=roster()[i]; if(!t||i===0) return;
+  RATE_IDX=i; $("rateTitle").textContent=t.name;
+  $("rateSub").textContent=hero(t.hero).name+" · "+ROLES[t.role]+(t.tg_id?" · аккаунт в базе":" · без профиля в базе");
+  $("rate").classList.add("on");
+}
+async function rateAct(kind){
+  const t=roster()[RATE_IDX]; if(!t) return;
+  if(t.tg_id && t.tg_id===currentUserId){ toast("Нельзя оценивать себя"); return; }
+  const key=(t.tg_id||t.name)+":"+kind; S.rated=S.rated||{};
+  if(S.rated[key]){ toast(kind==="praise"?"Ты уже похвалил этого игрока в этой партии":"Ты уже пожаловался на этого игрока в этой партии"); sfx("err"); return; }
+  S.rated[key]=1; const reason=$("rateReason").value; let msg;
+  try{
+    if(kind==="praise"){
+      if(t.live) t.dec+=100;
+      if(t.tg_id && SB) await dbBump(t.tg_id,r=>({behavior:(r.behavior||0)+100}));
+      msg="👍 "+t.name+" получил похвалу (+100 порядочности)";
+    } else {
+      if(t.live) t.dec=Math.max(0,t.dec-250);
+      t.reports=(t.reports||0)+1;
+      if(t.tg_id && SB){
+        const nr=await dbBump(t.tg_id,r=>{ const c=(r.reports_count||0)+1, p={reports_count:c,behavior:Math.max(0,(r.behavior||0)-250)}; if(c>=3 && c%3===0) p.lp_games=(r.lp_games||0)+1; return p; });
+        if(nr.reports_count>=3 && nr.reports_count%3===0) msg="🚩 "+t.name+": репорт ("+reason+"). Набралось "+nr.reports_count+" — выдана игра Low Priority";
+      }
+      msg=msg||"🚩 Репорт на "+t.name+" отправлен ("+reason+")";
+    }
+    sfx(kind==="praise"?"coin":"shard"); toast(msg); say("все","Система",msg.replace(/^\S+\s/,""),"sys"); stats();
+  }catch(e){ delete S.rated[key]; toast("Ошибка: "+(e.message||e)); sfx("err"); }
+}
+$("ratePraise").onclick=()=>rateAct("praise");
+$("rateReport").onclick=()=>rateAct("report");
+$("rateClose").onclick=()=>$("rate").classList.remove("on");
+
+/* ===== Админ-панель владельца (только Telegram ID 1810684304) ===== */
+let ADMROWS=[], admTimer=null, admTab="players";
+function admRowHtml(r,now){
+  const on=r.last_seen && now-new Date(r.last_seen).getTime()<120000;
+  const name=r.username?"@"+esc(r.username):esc(r.first_name||"—");
+  return `<div class="pc ${r.is_banned?"ban":""}" data-id="${r.tg_id}">
+    <div class="pch"><b>${name} <small class="dim">#${r.tg_id}</small></b><span>${on?"🟢 В игре / "+esc(r.current_hero||"меню"):"⚪ офлайн"}</span></div>
+    <div class="pcs">Порядочность <b>${r.behavior}</b> · Осколки <b>${r.shards}</b> · ММР <b>${r.mmr}</b><br>Репортов: ${r.reports_count||0} · ЛП: ${r.lp_games||0} · Dota Plus: ${r.dota_plus?"да":"нет"}${r.is_banned?`<br>⛔ БАН: ${esc(r.ban_reason||"")}`:""}</div>
+    <div class="pcr"><button class="btn sm" data-pa="beh1">💀 1 поряды</button><button class="btn sm" data-pa="beh12">😇 12 000 поряды</button></div>
+    <div class="pcr"><input type="number" data-in="beh" placeholder="Порядочность"><button class="btn sm" data-pa="behx">ОК</button></div>
+    <div class="pcr"><input type="number" data-in="sh" placeholder="Осколки"><button class="btn sm" data-pa="shx">ОК</button><button class="btn sm" data-pa="shp">+5000</button><button class="btn sm" data-pa="shm">-5000</button></div>
+    <div class="pcr"><input type="number" data-in="mmr" placeholder="ММР"><button class="btn sm" data-pa="mmrx">ОК</button><button class="btn sm" data-pa="mmrp">+5000</button><button class="btn sm" data-pa="mmrm">-5000</button></div>
+    <div class="pcr"><label class="sw"><input type="checkbox" data-pt="plus" ${r.dota_plus?"checked":""}> Dota Plus (${r.dota_plus?"Вкл":"Выкл"})</label></div>
+    <div class="pcr"><button class="btn sm" data-pa="lp">⚠️ Выдать ЛП (3 игры)</button><button class="btn sm" data-pa="rep0">🗑️ Сбросить репорты</button></div>
+    <div class="pcr"><input type="text" data-in="reason" placeholder="Причина бана"><button class="btn sm red" data-pa="ban">${r.is_banned?"🔓 Разбанить":"🔨 Забанить"}</button></div>
+  </div>`;
+}
+function renderAdm(silent){
+  const list=$("admList"), ae=document.activeElement;
+  if(silent && ae && ae.tagName==="INPUT" && list.contains(ae)) return;
+  const q=($("admQ").value||"").trim().toLowerCase(), keep={};
+  list.querySelectorAll("input[data-in]").forEach(el=>{ if(el.value!=="") keep[el.closest(".pc").dataset.id+":"+el.dataset.in]=el.value; });
+  const rows=ADMROWS.filter(r=>!q||String(r.tg_id).includes(q)||(r.username||"").toLowerCase().includes(q)||(r.first_name||"").toLowerCase().includes(q)), now=Date.now();
+  list.innerHTML=rows.map(r=>admRowHtml(r,now)).join("")||'<p class="dim">Игроков не найдено.</p>';
+  list.querySelectorAll("input[data-in]").forEach(el=>{ const k=el.closest(".pc").dataset.id+":"+el.dataset.in; if(keep[k]!==undefined) el.value=keep[k]; });
+  $("admInfo").textContent=`Игроков: ${rows.length}/${ADMROWS.length} · обновлено ${new Date().toLocaleTimeString("ru")} · автообновление 10 с`;
+}
+async function loadAdmPlayers(silent){
+  if(!isAdmin()||!SB) return;
+  try{
+    const r=await SB.from("players").select("*").order("last_seen",{ascending:false}).limit(200);
+    if(r.error) throw r.error; ADMROWS=r.data||[]; renderAdm(silent);
+  }catch(e){ $("admInfo").textContent="Ошибка загрузки: "+(e.message||e); }
+}
+async function admPlayer(act,id,card){
+  if(!isAdmin()||!SB) return;
+  const row=ADMROWS.find(r=>Number(r.tg_id)===id); if(!row) return;
+  const num=n=>{ const el=card.querySelector(`[data-in="${n}"]`); return el&&el.value!==""?Number(el.value):null; };
+  const need=n=>{ const v=num(n); if(v===null||!isFinite(v)){ toast("Введи число"); return null; } return Math.max(0,Math.round(v)); };
+  let patch=null, v;
+  if(act==="beh1") patch={behavior:1};
+  else if(act==="beh12") patch={behavior:12000};
+  else if(act==="behx"){ v=need("beh"); if(v===null) return; patch={behavior:v}; }
+  else if(act==="shx"){ v=need("sh"); if(v===null) return; patch={shards:v}; }
+  else if(act==="shp") patch={shards:(row.shards||0)+5000};
+  else if(act==="shm") patch={shards:Math.max(0,(row.shards||0)-5000)};
+  else if(act==="mmrx"){ v=need("mmr"); if(v===null) return; patch={mmr:v}; }
+  else if(act==="mmrp") patch={mmr:(row.mmr||0)+5000};
+  else if(act==="mmrm") patch={mmr:Math.max(0,(row.mmr||0)-5000)};
+  else if(act==="plus") patch={dota_plus:!row.dota_plus};
+  else if(act==="lp") patch={lp_games:(row.lp_games||0)+3};
+  else if(act==="rep0") patch={reports_count:0};
+  else if(act==="ban"){ patch=row.is_banned?{is_banned:false,ban_reason:null}:{is_banned:true,ban_reason:((card.querySelector('[data-in="reason"]').value||"").trim()||"Нарушение правил")}; }
+  if(!patch) return;
+  try{
+    const r=await SB.from("players").update(patch).eq("tg_id",id); if(r.error) throw r.error;
+    Object.assign(row,patch);
+    if(PROFILE && id===PROFILE.tg_id){
+      if("behavior" in patch) SYNC.behavior=null;
+      if("shards" in patch) SYNC.shards=null;
+      if("mmr" in patch) SYNC.mmr=null;
+      adoptRow(Object.assign({},PROFILE,patch));
+    }
+    renderAdm(false); toast("Готово"); sfx("coin");
+  }catch(e){ toast("Ошибка БД: "+(e.message||e)); sfx("err"); }
+}
+function admClose(){ clearInterval(admTimer); admTimer=null; $("adm").classList.remove("on"); }
+function initAdmin(){
+  if(!isAdmin()) return;
+  const gear=$("gear"), b=document.createElement("button");
+  b.id="adminBtn"; b.textContent="👑 Админ";
+  b.onclick=()=>{
+    if(!isAdmin()) return;
+    $("adm").classList.add("on"); loadAdmPlayers(false);
+    clearInterval(admTimer); admTimer=setInterval(()=>{ if($("adm").classList.contains("on") && admTab==="players") loadAdmPlayers(true); },10000);
+  };
+  gear.parentNode.insertBefore(b,gear);
+  const m=document.createElement("div"); m.id="adm";
+  m.innerHTML=`<div class="card" style="max-width:440px"><h3>👑 Админ-панель</h3>
+    <div class="tabs"><button class="tab on" style="--c:var(--gold2)" data-at="players">👥 Игроки базы</button><button class="tab" style="--c:var(--gold2)" data-at="tools">🧰 Инструменты</button></div>
+    <div id="admP"><div class="row"><input type="search" id="admQ" placeholder="Поиск по нику / имени / ID"></div><div class="dim" id="admInfo" style="margin-bottom:6px"></div><div id="admList"></div></div>
+    <div id="admT" style="display:none"><button class="btn" style="width:100%" data-a="cache">Сбросить кэш (герои и предметы)</button><button class="btn" style="width:100%;margin-top:6px" data-a="refresh">Обновить список игроков</button></div>
+    <button class="btn" style="width:100%;margin-top:8px" data-a="close">Закрыть</button></div>`;
+  document.body.appendChild(m);
+  m.addEventListener("click",e=>{
+    if(!isAdmin()) return;
+    const t=e.target.closest("button"); if(!t) return;
+    if(t.dataset.at){ admTab=t.dataset.at; $("admP").style.display=admTab==="players"?"":"none"; $("admT").style.display=admTab==="tools"?"":"none"; m.querySelectorAll("[data-at]").forEach(x=>x.classList.toggle("on",x===t)); if(admTab==="players") loadAdmPlayers(false); }
+    else if(t.dataset.a==="close") admClose();
+    else if(t.dataset.a==="cache"){ admClose(); $("setReset").onclick(); }
+    else if(t.dataset.a==="refresh") loadAdmPlayers(false);
+    else if(t.dataset.pa){ const c=t.closest(".pc"); admPlayer(t.dataset.pa,Number(c.dataset.id),c); }
+  });
+  m.addEventListener("change",e=>{
+    if(!isAdmin()) return;
+    const t=e.target; if(t.dataset && t.dataset.pt==="plus"){ const c=t.closest(".pc"); admPlayer("plus",Number(c.dataset.id),c); }
+  });
+  $("admQ").oninput=()=>renderAdm(false);
+}
+cload(); applySet(); initAdmin(); banner(""); stats(); loadAll(false); initCloud();
+</script>
+</body>
+</html>
