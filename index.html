@@ -85,7 +85,7 @@ button{font:inherit;cursor:pointer}
 @media(hover:hover){.it:hover:not(:disabled){box-shadow:0 0 8px var(--c,var(--gold));transform:scale(1.06);z-index:2}}
 .it img.i{width:100%;height:100%;object-fit:cover;display:block;border-radius:2px}
 .it .pr{position:absolute;right:1px;bottom:0;background:#000c;color:#ffd86b;font:700 8px/1.1 sans-serif;padding:0 2px;border-radius:2px}
-.it .up{position:absolute;left:1px;top:0;background:#000b;color:#7fd48a;font:700 8px/1 sans-serif;padding:0 2px;border-radius:2px}
+.it .up{position:absolute;left:1px;top:0;background:#000b;color:#7fd48a;font:700 8px/1.1 sans-serif;padding:0 2px;border-radius:2px}
 .it.own{opacity:.38}
 .it.dimmed{opacity:.22;filter:grayscale(.9)}
 .stabs .tab{font-size:11px;padding:8px 2px;letter-spacing:.3px}
@@ -571,7 +571,6 @@ function buildFullItems(raw){
       }
       map[k]={k,name:v.dname,cost:v.cost,img:imgUrl,parts:comps,rcost:rCost,cat};
     });
-    // Фильтруем битые ссылки на компоненты
     Object.values(map).forEach(it=>{
       if(it.parts){
         it.parts=it.parts.filter(c=>map[c]);
@@ -579,7 +578,6 @@ function buildFullItems(raw){
       }
     });
   }
-  // Добавляем резерв на случай отсутствия OpenDota
   if(Object.keys(map).length<40){
     const fb=[
       ["tango","Tango",90],["flask","Healing Salve",100],["clarity","Clarity",50],["enchanted_mango","Enchanted Mango",65],["faerie_fire","Faerie Fire",65],["ward_observer","Observer Ward",0],["ward_sentry","Sentry Ward",50],["smoke_of_deceit","Smoke of Deceit",50],["dust","Dust of Appearance",80],["tpscroll","Town Portal Scroll",100],
@@ -725,7 +723,7 @@ function draftAll(){
   $("tabs").innerHTML = Object.keys(ATTRS).map(k=>`<button class="tab ${k} ${S.tab===k?"on":""}" style="--c:${ATTRS[k].c}" data-t="${k}">${ATTRS[k].n}</button>`).join("");
   const lp=lpNow();
   $("tabs").style.display=lp?"none":""; $("q").parentElement.style.display=lp?"none":"";
-  renderGrid(); renderPicked(); banner(lp?"Low Priority · Single Draft: выбери 1 из 3":"выбери героя");
+  renderGrid(); renderPicked(); banner(lp?"Low Priority · Single Draft: выбери 1 из 4":"выбери героя");
 }
 const lpNow = () => !!(S.lp && S.phase==="draft" && S.turn===0);
 function renderGrid(){
@@ -944,13 +942,10 @@ function lanePt(l,t){
   const k=(d-cum[i-1])/((cum[i]-cum[i-1])||1);
   return [pts[i-1][0]+(pts[i][0]-pts[i-1][0])*k, pts[i-1][1]+(pts[i][1]-pts[i-1][1])*k];
 }
-/* 18 лесных кемпов (малые, средние, большие, древние) */
 const CAMP_DEFS = [
-  // Radiant Main Jungle & Triangle
   {x:148,y:326,t:"S",tm:"R"},{x:184,y:305,t:"M",tm:"R"},{x:225,y:332,t:"L",tm:"R"},
   {x:135,y:276,t:"L",tm:"R"},{x:172,y:255,t:"M",tm:"R"},{x:258,y:302,t:"S",tm:"R"},
   {x:84,y:215,t:"A",tm:"R"},{x:116,y:192,t:"L",tm:"R"},{x:72,y:175,t:"M",tm:"R"},
-  // Dire Main Jungle & Triangle
   {x:252,y:74,t:"S",tm:"D"},{x:216,y:95,t:"M",tm:"D"},{x:175,y:68,t:"L",tm:"D"},
   {x:265,y:124,t:"L",tm:"D"},{x:228,y:145,t:"M",tm:"D"},{x:142,y:98,t:"S",tm:"D"},
   {x:316,y:185,t:"A",tm:"D"},{x:284,y:208,t:"L",tm:"D"},{x:328,y:225,t:"M",tm:"D"}
@@ -1010,7 +1005,6 @@ function heroMarker(t,i,pos){
 function renderMap(){
   const poly=p=>p.map(q=>q.join(",")).join(" ");
   const lanes=LPTS.map(p=>`<polyline points="${poly(p)}" fill="none" stroke="#6b5a38" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><polyline points="${poly(p)}" fill="none" stroke="#a89258" stroke-width="1.8" stroke-dasharray="3 7" stroke-linecap="round" opacity=".65"/>`).join("");
-  // Хайграунды баз и возвышенности леса
   const hg=`
     <polygon points="0,400 0,265 95,265 135,305 135,400" fill="#173324" stroke="#2f5e44" stroke-width="1.5"/>
     <polygon points="400,0 400,135 305,135 265,95 265,0" fill="#2b1716" stroke="#5e2f2d" stroke-width="1.5"/>
@@ -1018,12 +1012,10 @@ function renderMap(){
     <ellipse cx="92" cy="195" rx="36" ry="48" fill="#132b1f" opacity=".85"/>
     <ellipse cx="215" cy="95" rx="68" ry="42" fill="#1e1718" opacity=".85"/>
     <ellipse cx="308" cy="205" rx="36" ry="48" fill="#1e1718" opacity=".85"/>`;
-  // 18 лесных кемпов
   const campsHtml=S.camps.map((c,idx)=>`<g class="cmp-spot" id="cmp${idx}" transform="translate(${c.x},${c.y})">
     <circle r="${c.t==="A"?6.5:5}" fill="#0a0e12" stroke="${CAMP_COL[c.t]}" stroke-width="1.8"/>
     <polygon points="0,-3 2.8,2 -2.8,2" fill="${CAMP_COL[c.t]}"/>
   </g>`).join("");
-  // Руны богатства и усиления + Терзатели + Парные порталы
   const bRunes=RUNES_BOUNTY.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#ffd86b" stroke="#000" stroke-width="1"/>`).join("");
   const pRunes=RUNES_POWER.map((p,i)=>`<g id="prune${i}" transform="translate(${p[0]},${p[1]})"><circle r="6" fill="#0d2233" stroke="#5cc8ff" stroke-width="1.4"/><text y="2.5" text-anchor="middle" font-size="7" fill="#9ee4ff">💎</text></g>`).join("");
   const objs=`
@@ -1069,7 +1061,6 @@ function mapTick(){
   if(S.phase!=="match") return;
   S.tick++;
   if(S.mapEv && S.tick>=S.mapEv.until) S.mapEv = S.mapEv.next ? Object.assign({},S.mapEv.next,{until:S.tick+9}) : null;
-  // Случайный спавн руны усиления на реке
   if(S.tick%14===0){
     const rn=rnd(RUNE_TYPES), mid=S.team.find(t=>t.role===1)||S.team[0];
     if(mid && mid.hero) say("команда",mid.name,"подобрал руну "+rn[0]+" на реке","tm",null,mid.hero);
@@ -1158,7 +1149,6 @@ $("farm").onclick=()=>{
   const p=P();
   if(p.farmed){ toast("В этом ходу лес уже зачищен"); sfx("err"); return; }
   p.farmed=true; p.gold+=400; sfx("buy");
-  // Смещаем героя к ближайшему живому кемпу Radiant на карте
   const aliveCamps=S.camps.filter(c=>c.tm==="R" && c.alive);
   if(aliveCamps.length){
     const cp=rnd(aliveCamps); cp.alive=false;
@@ -1242,7 +1232,7 @@ async function startParty(n){
       tg_id:i===0?(PROFILE?PROFILE.tg_id:null):(lk?lk.tg_id:null), inv:[], neut:null, cringe:0, farmed:false, lost:0, bi:0, k:0, d:0, a:0, reports:0};
   });
   S.lp=!!(PROFILE && PROFILE.lp_games>0);
-  S.lpOffer=S.lp?HEROES.slice().sort(()=>Math.random()-.5).slice(0,3).map(h=>h.slug):[];
+  S.lpOffer=S.lp?["str","agi","int","uni"].map(a=>{ const p=HEROES.filter(h=>h.attr===a); return p.length?rnd(p).slug:null; }).filter(Boolean):[];
   draftAll(); stats(); show("s-draft");
 }
 function startMatch(){
@@ -1359,7 +1349,7 @@ function admRowHtml(r,now){
     <div class="pcr"><input type="number" data-in="sh" placeholder="Осколки"><button class="btn sm" data-pa="shx">ОК</button><button class="btn sm" data-pa="shp">+5000</button><button class="btn sm" data-pa="shm">-5000</button></div>
     <div class="pcr"><input type="number" data-in="mmr" placeholder="ММР"><button class="btn sm" data-pa="mmrx">ОК</button><button class="btn sm" data-pa="mmrp">+500</button><button class="btn sm" data-pa="mmrm">-500</button></div>
     <div class="pcr"><label class="sw"><input type="checkbox" data-pt="plus" ${r.dota_plus?"checked":""}> Dota Plus (${r.dota_plus?"Вкл":"Выкл"})</label></div>
-    <div class="pcr"><button class="btn sm" data-pa="lp">⚠️ Выдать ЛП (3 игры)</button><button class="btn sm" data-pa="rep0">🗑️ Сбросить репорты</button></div>
+    <div class="pcr"><button class="btn sm" data-pa="lp">⚠️ Выдать ЛП (+3)</button><button class="btn sm" data-pa="lp0">✅ Снять ЛП</button><button class="btn sm" data-pa="rep0">🗑️ Сброс реп.</button></div>
     <div class="pcr"><input type="text" data-in="reason" placeholder="Причина бана"><button class="btn sm red" data-pa="ban">${r.is_banned?"🔓 Разбанить":"🔨 Забанить"}</button></div>
   </div>`;
 }
@@ -1397,6 +1387,7 @@ async function admPlayer(act,id,card){
   else if(act==="mmrm") patch={mmr:Math.max(0,(row.mmr||0)-500)};
   else if(act==="plus") patch={dota_plus:!row.dota_plus};
   else if(act==="lp") patch={lp_games:(row.lp_games||0)+3};
+  else if(act==="lp0") patch={lp_games:0};
   else if(act==="rep0") patch={reports_count:0};
   else if(act==="ban"){ patch=row.is_banned?{is_banned:false,ban_reason:null}:{is_banned:true,ban_reason:((card.querySelector('[data-in="reason"]').value||"").trim()||"Нарушение правил")}; }
   if(!patch) return;
