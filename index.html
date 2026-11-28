@@ -46,7 +46,7 @@ body[data-cards=large] .hero .mk{font-size:18px}
 .hero:not(.sel):active{transform:scale(.95)}
 .badge{display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;border-radius:5px;text-shadow:0 1px 2px #000}
 .hero .p.badge{aspect-ratio:16/9;font-size:20px;border-radius:0}
-.i.badge{width:100%;aspect-ratio:88/64;font-size:15px}
+.i.badge{width:100%;aspect-ratio:88/64;font-size:12px}
 button{font:inherit;cursor:pointer}
 .btn{padding:10px 12px;border:1px solid var(--gold);background:linear-gradient(var(--panel),var(--deep));color:var(--gold);border-radius:6px;font-weight:700;transition:.18s}
 .btn:hover:not(:disabled){box-shadow:0 0 12px var(--gold2);transform:translateY(-1px)}
@@ -62,26 +62,47 @@ button{font:inherit;cursor:pointer}
 .team .slot .tag{position:absolute;left:0;right:0;bottom:0;background:#000b;font-size:9px;line-height:13px;text-align:center;color:#fff}
 @keyframes flash{0%{filter:brightness(3);transform:scale(1.3);box-shadow:0 0 26px var(--gold)}100%{filter:none;transform:scale(1)}}
 .team .slot.flash{animation:flash .65s ease-out}
-.slot.itm{background:var(--deep);border:1px dashed var(--line);border-radius:6px;min-height:58px;padding:3px;color:var(--txt)}
-.inv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+
+/* ===== Инвентарь + 7-й нейтральный слот ===== */
+.inv-wrap{display:flex;gap:8px;align-items:center;margin:8px 0}
+.inv{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.slot.itm{background:var(--deep);border:1px dashed var(--line);border-radius:6px;min-height:54px;padding:3px;color:var(--txt);position:relative}
+.slot.itm img.i{width:100%;display:block;border-radius:4px}
 .inv .itm.new{animation:pop .6s}
 @keyframes pop{0%{transform:scale(.6);box-shadow:0 0 0 var(--gold)}60%{transform:scale(1.15);box-shadow:0 0 18px var(--gold)}100%{transform:scale(1)}}
-.shop{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:340px;overflow-y:auto;overscroll-behavior:contain}
-.it{background:var(--panel);border:1px solid var(--c);border-radius:6px;padding:3px;color:var(--txt);font-size:9px;text-align:center;transition:.15s}
-@media(hover:hover){.it:hover:not(:disabled){box-shadow:0 0 10px var(--c);transform:translateY(-2px)}}
-.it img.i{width:100%;display:block;border-radius:4px}
-.it small{display:block;color:var(--gold)}
-.it span{display:block;line-height:1.1;min-height:20px;overflow:hidden}
-.it.own{opacity:.45}
-.stabs .tab{font-size:11px;padding:8px 1px}
+.neut-slot{width:76px;flex:none;display:flex;flex-direction:column;align-items:center;gap:3px}
+.neut-circle{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,#1e2530,#090c10);border:2px solid var(--gold);box-shadow:0 0 12px var(--gold2);overflow:hidden;display:flex;align-items:center;justify-content:center;padding:0;color:var(--gold);font-size:11px;font-weight:700}
+.neut-circle img{width:100%;height:100%;object-fit:cover}
+.neut-lbl{font-size:10px;color:var(--dim);text-align:center;line-height:1.1}
+
+/* ===== Магазин в стиле Dota 2 (2 колонки категорий) ===== */
+.shop-box{background:linear-gradient(180deg,#12161d,#0b0e13);border:1px solid var(--line);border-radius:8px;padding:8px}
+.shop-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:390px;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+.shop-col{display:flex;flex-direction:column;gap:10px}
+.scat-t{font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#b8b2a2;margin:0 0 4px;padding-bottom:2px;border-bottom:1px solid #262d38}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.it{position:relative;background:#0a0d12;border:1px solid var(--c,#2a313d);border-radius:4px;padding:1px;color:var(--txt);transition:.12s;aspect-ratio:88/64;overflow:hidden}
+@media(hover:hover){.it:hover:not(:disabled){box-shadow:0 0 8px var(--c,var(--gold));transform:scale(1.06);z-index:2}}
+.it img.i{width:100%;height:100%;object-fit:cover;display:block;border-radius:2px}
+.it .pr{position:absolute;right:1px;bottom:0;background:#000c;color:#ffd86b;font:700 8px/1.1 sans-serif;padding:0 2px;border-radius:2px}
+.it .up{position:absolute;left:1px;top:0;background:#000b;color:#7fd48a;font:700 8px/1 sans-serif;padding:0 2px;border-radius:2px}
+.it.own{opacity:.38}
+.it.dimmed{opacity:.22;filter:grayscale(.9)}
+.stabs .tab{font-size:11px;padding:8px 2px;letter-spacing:.3px}
+.ntier{margin-bottom:8px;background:var(--deep);border:1px solid var(--line);border-radius:6px;padding:6px}
+.ntier-h{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;margin-bottom:5px}
+.ngrid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.ndrop{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px}
+.ndrop .it{aspect-ratio:1/1;border-radius:50%}
+
 .lane{display:flex;gap:8px;align-items:center;margin-bottom:8px;background:var(--panel);border:1px solid var(--gold2);padding:6px;border-radius:8px}
 .lane .p{width:100px;height:56px;object-fit:cover;object-position:top center;flex:none;border-radius:4px}
 .party{display:grid;gap:8px}
 .party .btn{padding:16px;font-size:16px;text-align:left}
 .status{font-size:12px;color:var(--dim);margin:6px 0 10px}
-.qb{background:var(--panel);border:1px solid var(--gold);border-radius:8px;padding:8px;margin-top:10px;font-size:12px;box-shadow:0 0 10px var(--gold2)}
-.qbh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
-.qbg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.qb{background:linear-gradient(180deg,#151a22,#0b0e13);border:1px solid var(--gold);border-radius:8px;padding:8px;margin-top:8px;font-size:12px;box-shadow:0 0 10px var(--gold2)}
+.qbh{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:6px}
+.qbg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
 .wbar{position:relative;display:flex;height:22px;border-radius:11px;overflow:hidden;background:var(--deep);border:1px solid var(--gold2);margin:8px 0}
 .wbar i{background:linear-gradient(90deg,#1f9d55,#3fe08a)}
 .wbar b{background:linear-gradient(90deg,#e0483e,#8e1d17)}
@@ -114,10 +135,12 @@ button{font:inherit;cursor:pointer}
 .bar i{background:var(--agi)}.bar b{background:var(--str)}
 .coach{font-style:italic;color:var(--gold);font-size:13px}
 .dim{color:var(--dim);font-size:12px}
+
+/* ===== Карта Dota 2 с кемпами и рунами ===== */
 .mapw{margin:8px 0}
 .mapbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
 .mapbar b{font:700 20px Georgia,serif;color:var(--gold);text-shadow:0 0 8px var(--gold2)}
-#mapbox svg{display:block;width:100%;height:auto;border:2px solid var(--gold);border-radius:12px;box-shadow:0 0 16px var(--gold2);background:#0f1f18}
+#mapbox svg{display:block;width:100%;height:auto;border:2px solid var(--gold);border-radius:12px;box-shadow:0 0 16px var(--gold2);background:#0d1a14}
 .hm{transition:transform 1.4s ease-in-out}
 .hm .ring{fill:none;stroke-width:2.5}.hm.rd .ring{stroke:#3fe08a}.hm.dr .ring{stroke:#ff5a4f}.hm.lv .ring{stroke:#ffd86b;stroke-width:3.2}
 .ini{font:700 8px sans-serif;fill:#fff}
@@ -130,25 +153,31 @@ button{font:inherit;cursor:pointer}
 .anc.D polygon{fill:#b3251d;stroke:#ffa59e;stroke-width:2;filter:drop-shadow(0 0 5px #e0483e)}
 .anc.down polygon{fill:#444;stroke:#777;filter:none}
 .anc text{font:700 9px sans-serif;fill:#fff}
+.cmp-spot{transition:opacity .4s,transform .4s}
+.cmp-spot.dead{opacity:.22}
 #pit circle{transition:stroke .4s}#pit.hot circle{stroke:#ffee33;stroke-width:3}
-.maplbl{font:700 9px sans-serif;fill:#cfe;opacity:.8}
+.maplbl{font:700 9px sans-serif;fill:#cfe;opacity:.85}
+.map-leg{display:flex;flex-wrap:wrap;gap:8px;font-size:10px;color:var(--dim);margin-top:4px;justify-content:center}
+.map-leg span{display:inline-flex;align-items:center;gap:3px}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+
 .trk{font-size:11px}.trk.hidden{display:none}
-.tr{display:grid;grid-template-columns:36px 22px 46px 36px 1fr 22px;gap:4px;align-items:center;padding:2px 3px;border-bottom:1px solid var(--line)}
+.tr{display:grid;grid-template-columns:34px 20px 44px 34px 1fr 22px 20px;gap:3px;align-items:center;padding:2px 3px;border-bottom:1px solid var(--line)}
 .tr.hd{color:var(--dim);font-size:10px}
 .tr.me{background:linear-gradient(90deg,var(--gold2),transparent)}
 .tr .hi{display:block}
-.tr .hi img,.tr .hi .badge{width:36px;height:22px;object-fit:cover;object-position:top center;border-radius:3px;display:flex;aspect-ratio:auto;font-size:9px}
+.tr .hi img,.tr .hi .badge{width:34px;height:21px;object-fit:cover;object-position:top center;border-radius:3px;display:flex;aspect-ratio:auto;font-size:9px}
 .tr .lv{text-align:center;font-weight:700;color:var(--gold)}
 .th{display:flex;justify-content:space-between;padding:4px 6px;font-weight:700;margin-top:4px;border-radius:4px}
 .th.rd{background:#10331f;color:#7fe6a8}.th.dr{background:#3a1512;color:#ff9d95}
 .its{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
 .mi{display:block;aspect-ratio:88/64;background:var(--deep);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.mi.nt{border-radius:50%;aspect-ratio:1/1;border-color:var(--gold2)}
 .mi img,.mi .badge{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;display:flex;border-radius:0;font-size:7px}
 .trkh{display:flex;justify-content:space-between;align-items:center}
 #adminBtn{flex:none;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1205;border:1px solid var(--gold);border-radius:6px;font-weight:700;font-size:11px;padding:0 8px}
 .hero.rec{box-shadow:0 0 14px #ffd86b;outline:2px solid #ffd86b}
 .sec{text-align:left;color:var(--gold);font-weight:700;margin:12px 0 4px}
-.btns4{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .card input[type=number]{flex:1;min-width:0;padding:9px;border-radius:6px;border:1px solid var(--line);background:var(--deep);color:var(--txt);font-size:14px}
 #ban{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;background:radial-gradient(circle at 50% 30%,#7a0a0a,#2a0000 70%);color:#ffdede}
 #ban.on{display:flex}
@@ -160,7 +189,7 @@ button{font:inherit;cursor:pointer}
 .pcs{color:var(--dim);margin:3px 0 6px;line-height:1.5}
 .pcr{display:flex;gap:5px;margin-top:5px;align-items:center;flex-wrap:wrap}
 .pcr input[type=number],.pcr input[type=text]{flex:1;min-width:70px;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font-size:13px}
-.rb{background:none;border:1px solid var(--line);border-radius:4px;color:var(--gold);font-size:12px;padding:0;height:22px}
+.rb{background:none;border:1px solid var(--line);border-radius:4px;color:var(--gold);font-size:12px;padding:0;height:21px}
 .rl{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:6px}
 details.lk{margin:6px 0 10px;font-size:12px;color:var(--dim)}details.lk input{width:100%;margin:4px 0;padding:7px;border-radius:6px;border:1px solid var(--line);background:var(--deep);color:var(--txt)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -216,22 +245,39 @@ details.lk{margin:6px 0 10px;font-size:12px;color:var(--dim)}details.lk input{wi
   <div class="mapw">
     <div class="mapbar"><b id="mapClock">0:00</b><span id="mapStage" class="dim">Лайнинг</span></div>
     <div id="mapbox"></div>
+    <div class="map-leg">
+      <span><i class="dot" style="background:#3fd27a"></i>Малый</span>
+      <span><i class="dot" style="background:#e8c547"></i>Средний</span>
+      <span><i class="dot" style="background:#f07c2c"></i>Большой</span>
+      <span><i class="dot" style="background:#e0483e"></i>Древние</span>
+      <span>💎Руна</span>
+      <span>🌀Портал</span>
+    </div>
   </div>
   <div class="trkh"><h2>Трекер персонажей</h2><button class="btn sm" data-tab="1">Tab ▾</button></div>
   <div class="trk" id="tracker"></div>
   <div class="team" id="teamRow"></div>
-  <div class="tabs stabs">
-    <button class="tab on" style="--c:#8a6d3b" data-shop="start">Начальный закуп (до 600g)</button>
-    <button class="tab" style="--c:#3b8ee8" data-shop="basic">Базовые</button>
-    <button class="tab" style="--c:#7b5bd6" data-shop="upg">Улучшения / Артефакты</button>
+
+  <div class="row" style="margin-top:8px">
+    <input type="search" id="iq" placeholder="🔍 Поиск предмета в лавке...">
+    <button class="btn sm" id="iqc">✕</button>
   </div>
-  <div class="row"><input type="search" id="iq" placeholder="Поиск предмета по названию"></div>
-  <div class="shop" id="shop"></div>
+  <div class="tabs stabs">
+    <button class="tab on" style="--c:#8a6d3b" data-shop="basic">ОСНОВНЫЕ</button>
+    <button class="tab" style="--c:#3b8ee8" data-shop="upg">УЛУЧШЕНИЯ</button>
+    <button class="tab" style="--c:#9b59d6" data-shop="neut">НЕЙТРАЛЬНЫЕ</button>
+  </div>
+  <div class="shop-box" id="shop"></div>
   <div class="qb" id="qb"></div>
+
   <h2>Инвентарь <span class="dim">(тап — продать за 50%)</span></h2>
-  <div class="inv" id="inv"></div>
+  <div class="inv-wrap">
+    <div class="inv" id="inv"></div>
+    <div class="neut-slot" id="neutSlot"></div>
+  </div>
+
   <div class="btns">
-    <button class="btn" id="farm">Фармить +400</button>
+    <button class="btn" id="farm">Фармить лес +400</button>
     <button class="btn" id="pause">Пауза «?»</button>
     <button class="btn" id="tip">Типнуть в ответ (50 💎)</button>
     <button class="btn red" id="smash">Разбить шмотки и встать в Амулет</button>
@@ -385,7 +431,7 @@ function haptic(k){
   }catch(e){}
 }
 
-/* ===== Герои: [name, ru, slug, attr, meta] ===== */
+/* ===== Герои ===== */
 const ATTRS = {str:{n:"Сила",c:"#e0483e"},agi:{n:"Ловкость",c:"#2fd27a"},int:{n:"Интеллект",c:"#3b8ee8"},uni:{n:"Универсалы",c:"#f0902c"}};
 const FBR = {axe:"DI",skeleton_king:"CD",pudge:"D",earthshaker:"DI",sven:"CD",life_stealer:"CE",abyssal_underlord:"I",antimage:"CE",phantom_assassin:"CE",drow_ranger:"CP",juggernaut:"CP",nevermore:"CN",faceless_void:"CDI",slark:"CE",crystal_maiden:"DN",zuus:"N",witch_doctor:"DN",necrolyte:"N",queenofpain:"NE",storm_spirit:"NE",obsidian_destroyer:"CD",meepo:"CE",void_spirit:"NE",abaddon:"D",bane:"DN",rattletrap:"DI",dazzle:"D",enigma:"DI",invoker:"N",magnataur:"DI",mirana:"DE",nyx_assassin:"DNI",pangolier:"DEI",sand_king:"DI",snapfire:"DN",techies:"DN",shredder:"NE",vengefulspirit:"DI",venomancer:"DN",windrunner:"DE"};
 const RM = {Carry:"C",Disabler:"D",Nuker:"N",Initiator:"I",Escape:"E",Pusher:"P",Jungler:"J",Support:"S"};
@@ -409,18 +455,17 @@ const hero = s => HEROES.find(h => h.slug === s);
 /* ===== Загрузка данных: OpenDota API + кэш 24 ч ===== */
 const API = "https://api.opendota.com/api";
 const CDN = "https://cdn.akamai.steamstatic.com";
-const CDN_ALT = "https://cdn.cloudflare.steamstatic.com";
 const TTL = 24*3600*1000;
-const CKEY = "dota_coach_cache_v4";
+const CKEY = "dota_coach_cache_v5";
 let CACHE = {};
 function cload(){
   try{ const o=JSON.parse(localStorage.getItem(CKEY)); if(o && typeof o==="object") CACHE=o; }catch(e){}
-  ["dsim_heroes_v1","dsim_heroes_v2","dsim_items_v1","dsim_items_v2","dota_coach_cache_v3"].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
+  ["dota_coach_cache_v3","dota_coach_cache_v4"].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
 }
 function cget(part){ const o=CACHE[part]; return o && o.d && Date.now()-o.t<TTL ? o.d : null; }
 function cset(part,d){ CACHE[part]={t:Date.now(),d:d}; try{ localStorage.setItem(CKEY,JSON.stringify(CACHE)); }catch(e){} }
 async function jget(url){
-  const c=new AbortController(), t=setTimeout(()=>c.abort(),10000);
+  const c=new AbortController(), t=setTimeout(()=>c.abort(),12000);
   try{ const r=await fetch(url,{signal:c.signal}); if(!r.ok) throw new Error("HTTP "+r.status); return await r.json(); }
   finally{ clearTimeout(t); }
 }
@@ -449,66 +494,149 @@ async function loadHeroes(){
   HEROES=d; return src;
 }
 
-/* ===== Предметы: OpenDota constants + резервный набор ===== */
-let ITEMS = {}, RLIST = [];
+/* ===== Полная база предметов как в Dota 2 (2 колонки + нейтральные) ===== */
+let ITEMS = {}, RLIST = [], NEUTRALS = {1:[],2:[],3:[],4:[],5:[]};
 const IMGBASE = CDN+"/apps/dota2/images/dota_react/items/";
 const iname = s => ITEMS[s] ? ITEMS[s].name : s;
 const icost = s => ITEMS[s] ? ITEMS[s].cost : 0;
-function icolor(s){ const i=ITEMS[s]; if(!i) return "#777"; return i.parts ? (i.cost>=2000?"#7b5bd6":"#3b8ee8") : "#8a6d3b"; }
-function finalizeItems(map){ ITEMS=map; RLIST=Object.values(map).filter(i=>i.parts).sort((a,b)=>b.cost-a.cost); }
-const shopTab = i => i.cost<=600 ? "start" : !i.parts ? "basic" : "upg";
-const WL = [
- ["ward_observer","Observer Ward",0],["ward_sentry","Sentry Ward",50],["tango","Tango",90],["flask","Healing Salve",100],["clarity","Clarity",50],
- ["enchanted_mango","Enchanted Mango",65],["faerie_fire","Faerie Fire",65],["branches","Iron Branch",50],["quelling_blade","Quelling Blade",100],
- ["magic_stick","Magic Stick",200],["boots","Boots of Speed",500],["blades_of_attack","Blades of Attack",450],["broadsword","Broadsword",1000],
- ["claymore","Claymore",1350],["ogre_axe","Ogre Axe",1000],["blade_of_alacrity","Blade of Alacrity",1000],["staff_of_wizardry","Staff of Wizardry",1000],
- ["boots_of_elves","Band of Elvenskin",450],["mithril_hammer","Mithril Hammer",1600],["point_booster","Point Booster",1200],["ultimate_orb","Ultimate Orb",2800],
- ["demon_edge","Demon Edge",2200],["blitz_knuckles","Blitz Knuckles",1000],["gloves","Gloves of Haste",450],["ring_of_health","Ring of Health",700],
- ["void_stone","Void Stone",700],["blight_stone","Blight Stone",300],["shadow_amulet","Shadow Amulet",900],["quarterstaff","Quarterstaff",875],
- ["blink","Blink Dagger",2250],["power_treads","Power Treads",1400],["phase_boots","Phase Boots",1500]
-];
-const WL_CRAFT = [
- ["magic_wand","Magic Wand",["magic_stick","branches","branches","branches"],100],
- ["maelstrom","Maelstrom",["mithril_hammer","gloves"],650],
- ["desolator","Desolator",["mithril_hammer","mithril_hammer","blight_stone"],0],
- ["black_king_bar","Black King Bar",["ogre_axe","mithril_hammer"],1450],
- ["bfury","Battle Fury",["broadsword","claymore","ring_of_health","void_stone"],450],
- ["ultimate_scepter","Aghanim's Scepter",["point_booster","ogre_axe","blade_of_alacrity","staff_of_wizardry"],0],
- ["manta","Manta Style",["blade_of_alacrity","boots_of_elves","ultimate_orb"],650],
- ["monkey_king_bar","Monkey King Bar",["demon_edge","blitz_knuckles","quarterstaff"],625],
- ["greater_crit","Daedalus",["broadsword","blades_of_attack","demon_edge"],1500]
-];
-function buildItems(imgMap){
-  const o={}, im=k=>imgMap&&imgMap[k] ? CDN+imgMap[k] : IMGBASE+k+".png";
-  WL.forEach(r=>{ o[r[0]]={k:r[0],name:r[1],cost:r[2],img:im(r[0]),parts:null,rcost:0}; });
-  WL_CRAFT.forEach(r=>{ o[r[0]]={k:r[0],name:r[1],cost:r[2].reduce((a,c)=>a+o[c].cost,0)+r[3],img:im(r[0]),parts:r[2].slice(),rcost:r[3]}; });
-  return o;
-}
-async function loadItems(){
-  let m=cget("i"), src="кэш";
-  if(!m){
-    try{
-      const raw=await jget(API+"/constants/items"); m={};
-      WL.concat(WL_CRAFT).forEach(r=>{ const v=raw[r[0]]; if(v && v.img) m[r[0]]=v.img; });
-      if(Object.keys(m).length<10) throw new Error("плохой ответ");
-      cset("i",m); src="OpenDota";
-    }catch(e){ m=null; }
-  }
-  if(!m){ m={}; src="резерв"; }
-  finalizeItems(buildItems(m)); return src;
+function icolor(s){
+  const i=ITEMS[s]; if(!i) return "#2c333d";
+  if(i.tier) return ["","#8a8f98","#3fd27a","#3b8ee8","#b66dff","#f0902c"][i.tier]||"#c89b3c";
+  return i.parts ? (i.cost>=3500?"#b66dff":i.cost>=2000?"#3b8ee8":"#2fd27a") : "#8a6d3b";
 }
 
-/* ===== Роли, предпочтения ботов, билды по таймингам ===== */
+/* Точная раскладка магазина Dota 2 по колонкам и секциям */
+const SHOP_LAYOUT = {
+  basic: {
+    left: [
+      {title:"Расходники", keys:["tpscroll","clarity","faerie_fire","smoke_of_deceit","ward_observer","ward_sentry","enchanted_mango","flask","tango","blood_grenade","dust","bottle","aghanims_shard"]},
+      {title:"Снаряжение", keys:["quelling_blade","ring_of_protection","orb_of_venom","blight_stone","blades_of_attack","chainmail","broadsword","blitz_knuckles","helm_of_iron_will","claymore","javelin","mithril_hammer"]},
+      {title:"Потайная лавка", keys:["ring_of_regen","sobi_mask","wind_lace","ring_of_health","void_stone","energy_booster","vitality_booster","point_booster","platemail","talisman_of_evasion","hyperstone","ultimate_orb","demon_edge","mystic_staff","reaver","eaglesong","relic"]}
+    ],
+    right: [
+      {title:"Атрибуты", keys:["branches","gauntlets","slippers","mantle","circlet","boots_of_elves","belt_of_strength","robe","crown","ogre_axe","blade_of_alacrity","staff_of_wizardry","diadem"]},
+      {title:"Разное", keys:["magic_stick","fluffy_hat","ring_of_basilius","boots","gloves","cloak","ring_of_tarrasque","voodoo_mask","lifesteal","shadow_amulet","ghost","blink"]}
+    ]
+  },
+  upg: {
+    left: [
+      {title:"Аксессуары", keys:["magic_wand","bracer","wraith_band","null_talisman","soul_ring","orb_of_corrosion","power_treads","phase_boots","oblivion_staff","perseverance","falcon_blade","hand_of_midas","helm_of_the_dominator","mask_of_madness","travel_boots"]},
+      {title:"Магия", keys:["veil_of_discord","glimmer_cape","force_staff","aether_lens","cyclone","rod_of_atos","dagon","orchid","solar_crest","witch_blade","ultimate_scepter","octarine_core","sheepstick","gungir","wind_waker","devastator","refresher"]},
+      {title:"Оружие", keys:["lesser_crit","armlet","meteor_hammer","invis_sword","basher","desolator","bfury","monkey_king_bar","greater_crit","ethereal_blade","radiance","silver_edge","bloodthorn","rapier","disperser","khanda"]}
+    ],
+    right: [
+      {title:"Поддержка", keys:["buckler","headdress","urn_of_shadows","tranquil_boots","arcane_boots","ancient_janggo","mekansm","pavise","holy_locket","vladmir","spirit_vessel","pipe","guardian_greaves","boots_of_bearing"]},
+      {title:"Броня", keys:["soul_booster","eternal_shroud","blade_mail","vanguard","crimson_guard","aeon_disk","black_king_bar","lotus_orb","hurricane_pike","manta","sphere","shivas_guard","heart","assault"]},
+      {title:"Вооружение", keys:["dragon_lance","sange","yasha","kaya","echo_sabre","maelstrom","diffusal_blade","mage_slayer","heavens_halberd","kaya_and_sange","sange_and_yasha","yasha_and_kaya","satanic","skadi","mjollnir","abyssal_blade","butterfly","harpoon"]}
+    ]
+  }
+};
+
+const CAT_BY_KEY = {};
+["basic","upg"].forEach(tab=>["left","right"].forEach(col=>SHOP_LAYOUT[tab][col].forEach(sec=>sec.keys.forEach((k,idx)=>{ CAT_BY_KEY[k]={tab,col,sec:sec.title,ord:idx}; }))));
+
+const FALLBACK_NEUTRALS = {
+  1:[["trusty_shovel","Trusty Shovel"],["arcane_ring","Arcane Ring"],["pig_pole","Pig Pole"],["fairy_trinket","Fairy's Trinket"],["seeds_of_serenity","Seeds of Serenity"],["safety_bubble","Safety Bubble"]],
+  2:[["vambrace","Vambrace"],["grove_bow","Grove Bow"],["philosophers_stone","Philosopher's Stone"],["pupils_gift","Pupil's Gift"],["bullwhip","Bullwhip"],["gossamer_cape","Gossamer Cape"]],
+  3:[["paladin_sword","Paladin Sword"],["quickening_charm","Quickening Charm"],["titan_sliver","Titan Sliver"],["elven_tunic","Elven Tunic"],["ceremonial_robe","Ceremonial Robe"],["ogre_seal_totem","Ogre Seal Totem"]],
+  4:[["timeless_relic","Timeless Relic"],["spell_prism","Spell Prism"],["ninja_gear","Ninja Gear"],["flicker","Flicker"],["havoc_hammer","Havoc Hammer"],["mind_breaker","Mind Breaker"]],
+  5:[["desolator_2","Stygian Desolator"],["seer_stone","Seer Stone"],["mirror_shield","Mirror Shield"],["apex","Apex"],["fallen_sky","Fallen Sky"],["pirate_hat","Pirate Hat"]]
+};
+
+function buildFullItems(raw){
+  const map={}, neut={1:[],2:[],3:[],4:[],5:[]};
+  const valid=k=>k && !k.startsWith("recipe_") && !k.includes("river_painter") && !k.includes("greevil") && !k.includes("mutation") && !k.includes("halloween") && !k.includes("pocket_");
+  if(raw && typeof raw==="object"){
+    Object.keys(raw).forEach(k=>{
+      if(!valid(k)) return;
+      const v=raw[k]; if(!v || !v.dname) return;
+      const imgUrl = v.img ? CDN+v.img : IMGBASE+k+".png";
+      if(v.tier && v.tier>=1 && v.tier<=5){
+        map[k]={k,name:v.dname,cost:0,img:imgUrl,parts:null,rcost:0,tier:v.tier};
+        neut[v.tier].push(k);
+        return;
+      }
+      if(v.cost===undefined || v.cost===null) return;
+      if(v.cost===0 && k!=="ward_observer" && k!=="tpscroll") return;
+      const comps = Array.isArray(v.components) && v.components.length ? v.components.filter(c=>!c.startsWith("recipe_")) : null;
+      const rKey = "recipe_"+k, rCost = raw[rKey] && raw[rKey].cost ? raw[rKey].cost : 0;
+      let cat = CAT_BY_KEY[k];
+      if(!cat){
+        const q=v.qual||"";
+        if(comps) cat = {tab:"upg",col:q==="artifact"||q==="epic"?"right":"left",sec:q==="caster"?"Магия":q==="armor"?"Броня":q==="artifact"?"Вооружение":q==="support"?"Поддержка":q==="component"?"Аксессуары":"Оружие",ord:99};
+        else if(v.secret_shop) cat = {tab:"basic",col:"left",sec:"Потайная лавка",ord:99};
+        else if(q==="consumable") cat = {tab:"basic",col:"left",sec:"Расходники",ord:99};
+        else if(q==="component") cat = {tab:"basic",col:"right",sec:"Атрибуты",ord:99};
+        else cat = {tab:"basic",col:"right",sec:"Разное",ord:99};
+      }
+      map[k]={k,name:v.dname,cost:v.cost,img:imgUrl,parts:comps,rcost:rCost,cat};
+    });
+    // Фильтруем битые ссылки на компоненты
+    Object.values(map).forEach(it=>{
+      if(it.parts){
+        it.parts=it.parts.filter(c=>map[c]);
+        if(!it.parts.length) it.parts=null;
+      }
+    });
+  }
+  // Добавляем резерв на случай отсутствия OpenDota
+  if(Object.keys(map).length<40){
+    const fb=[
+      ["tango","Tango",90],["flask","Healing Salve",100],["clarity","Clarity",50],["enchanted_mango","Enchanted Mango",65],["faerie_fire","Faerie Fire",65],["ward_observer","Observer Ward",0],["ward_sentry","Sentry Ward",50],["smoke_of_deceit","Smoke of Deceit",50],["dust","Dust of Appearance",80],["tpscroll","Town Portal Scroll",100],
+      ["branches","Iron Branch",50],["gauntlets","Gauntlets of Strength",140],["slippers","Slippers of Agility",140],["mantle","Mantle of Intelligence",140],["circlet","Circlet",155],["boots_of_elves","Band of Elvenskin",450],["belt_of_strength","Belt of Strength",450],["robe","Robe of the Magi",450],["ogre_axe","Ogre Axe",1000],["blade_of_alacrity","Blade of Alacrity",1000],["staff_of_wizardry","Staff of Wizardry",1000],
+      ["quelling_blade","Quelling Blade",100],["blight_stone","Blight Stone",300],["blades_of_attack","Blades of Attack",450],["chainmail","Chainmail",550],["broadsword","Broadsword",1000],["blitz_knuckles","Blitz Knuckles",1000],["claymore","Claymore",1350],["mithril_hammer","Mithril Hammer",1600],
+      ["magic_stick","Magic Stick",200],["boots","Boots of Speed",500],["gloves","Gloves of Haste",450],["cloak","Cloak",800],["lifesteal","Morbid Mask",900],["shadow_amulet","Shadow Amulet",900],["ghost","Ghost Scepter",1500],["blink","Blink Dagger",2250],
+      ["ring_of_health","Ring of Health",700],["void_stone","Void Stone",700],["point_booster","Point Booster",1200],["platemail","Platemail",1400],["hyperstone","Hyperstone",2000],["ultimate_orb","Ultimate Orb",2800],["demon_edge","Demon Edge",2200],["mystic_staff","Mystic Staff",2800],["reaver","Reaver",2800],["eaglesong","Eaglesong",2800],["relic","Sacred Relic",3400]
+    ];
+    fb.forEach(r=>{ if(!map[r[0]]) map[r[0]]={k:r[0],name:r[1],cost:r[2],img:IMGBASE+r[0]+".png",parts:null,rcost:0,cat:CAT_BY_KEY[r[0]]||{tab:"basic",col:"right",sec:"Разное",ord:50}}; });
+    const fbc=[
+      ["magic_wand","Magic Wand",["magic_stick","branches","branches"],150],["power_treads","Power Treads",["boots","gloves","belt_of_strength"],0],["phase_boots","Phase Boots",["boots","blades_of_attack","chainmail"],0],
+      ["maelstrom","Maelstrom",["mithril_hammer","gloves"],650],["desolator","Desolator",["mithril_hammer","mithril_hammer","blight_stone"],0],["black_king_bar","Black King Bar",["ogre_axe","mithril_hammer"],1450],
+      ["bfury","Battle Fury",["broadsword","claymore","ring_of_health","void_stone"],450],["ultimate_scepter","Aghanim's Scepter",["point_booster","ogre_axe","blade_of_alacrity","staff_of_wizardry"],0],["manta","Manta Style",["blade_of_alacrity","boots_of_elves","ultimate_orb"],650],
+      ["monkey_king_bar","Monkey King Bar",["demon_edge","blitz_knuckles","javelin"],600],["greater_crit","Daedalus",["broadsword","blades_of_attack","demon_edge"],1500],["butterfly","Butterfly",["eaglesong","talisman_of_evasion","claymore"],0]
+    ];
+    fbc.forEach(r=>{ if(!map[r[0]]){ const pts=r[2].filter(c=>map[c]); map[r[0]]={k:r[0],name:r[1],cost:pts.reduce((a,c)=>a+map[c].cost,0)+r[3],img:IMGBASE+r[0]+".png",parts:pts,rcost:r[3],cat:CAT_BY_KEY[r[0]]||{tab:"upg",col:"left",sec:"Оружие",ord:50}}; } });
+  }
+  [1,2,3,4,5].forEach(t=>{
+    if(!neut[t].length){
+      FALLBACK_NEUTRALS[t].forEach(r=>{ map[r[0]]={k:r[0],name:r[1],cost:0,img:IMGBASE+r[0]+".png",parts:null,rcost:0,tier:t}; neut[t].push(r[0]); });
+    }
+  });
+  ITEMS=map; NEUTRALS=neut;
+  RLIST=Object.values(map).filter(i=>i.parts && i.parts.length).sort((a,b)=>b.cost-a.cost);
+}
+
+async function loadItems(){
+  let raw=cget("iraw"), src="кэш";
+  if(!raw){
+    try{
+      raw=await jget(API+"/constants/items");
+      if(!raw || Object.keys(raw).length<50) throw new Error("мало предметов");
+      cset("iraw",raw); src="OpenDota";
+    }catch(e){ raw=null; }
+  }
+  if(!raw) src="резерв";
+  buildFullItems(raw);
+  return src;
+}
+
+/* ===== Роли и билды ботов ===== */
 const ROLES = ["Керри","Мид","Оффлейн","Саппорт 4","Саппорт 5"];
 const RS = ["К","М","О","П4","П5"];
 const PREF = [["agi","str"],["int","uni","agi"],["str","uni"],["uni","int"],["int","uni"]];
-const TARGETS = [["greater_crit","black_king_bar","blink"],["manta","blink","ultimate_scepter"],["black_king_bar","blink","desolator"],["blink","ultimate_scepter"],["blink","ultimate_scepter"]];
-function flat(k){ const i=ITEMS[k]; return i && i.parts ? i.parts.flatMap(flat) : [k]; }
-function buildPlan(role){ return TARGETS[role>=0&&role<5?role:0].filter(k=>ITEMS[k]).flatMap(flat); }
+const TARGETS = [
+  ["power_treads","maelstrom","manta","black_king_bar","greater_crit"],
+  ["bottle","power_treads","witch_blade","black_king_bar","ultimate_scepter"],
+  ["phase_boots","vanguard","blink","black_king_bar","crimson_guard"],
+  ["arcane_boots","urn_of_shadows","blink","force_staff","ultimate_scepter"],
+  ["tranquil_boots","magic_wand","glimmer_cape","force_staff","solar_crest"]
+];
+function flat(k,seen){ seen=seen||new Set(); if(seen.has(k)) return []; seen.add(k); const i=ITEMS[k]; return i && i.parts ? i.parts.flatMap(c=>flat(c,new Set(seen))) : [k]; }
+function buildPlan(role){ return TARGETS[role>=0&&role<5?role:0].filter(k=>ITEMS[k]).flatMap(k=>flat(k)); }
 const R_MAX = 10;
 
 /* ===== Состояние ===== */
-const S = {tab:"str", q:"", meta:false, size:1, team:[], turn:0, phase:"party", round:1, shop:"start", iq:"", qb:null, qbStack:[], enemy:[], flash:-1, win0:50, tick:0, tw:null, anc:null, mapEv:null, rosh:0, L:[0,0,0], foe:[], pl:{R:1,D:1}, over:null, mapTimer:null, bot:null, wins:0, fights:0};
+const S = {tab:"str", q:"", meta:false, size:1, team:[], turn:0, phase:"party", round:1, shop:"basic", iq:"", qb:null, qbStack:[], enemy:[], flash:-1, win0:50, tick:0, tw:null, anc:null, mapEv:null, rosh:0, L:[0,0,0], foe:[], pl:{R:1,D:1}, over:null, mapTimer:null, bot:null, wins:0, fights:0, camps:[], rune:null, neutDrop:null, neutRolled:false};
 const $ = id => document.getElementById(id);
 const rnd = a => a[Math.floor(Math.random()*a.length)];
 const P = () => S.team[Math.min(S.turn, 4)] || null;
@@ -517,15 +645,15 @@ const worth = p => p.inv.reduce((a,s)=>a+icost(s),0);
 /* ===== Картинки с fallback ===== */
 function fb(i){
   if(!i.dataset.f && i.src.indexOf("cdn.akamai.steamstatic.com")>-1){ i.dataset.f="1"; i.src=i.src.replace("cdn.akamai.steamstatic.com","cdn.cloudflare.steamstatic.com"); return; }
-  const s=document.createElement("span"); s.className=i.className+" badge"; s.style.background=i.dataset.c;
+  const s=document.createElement("span"); s.className=i.className+" badge"; s.style.background=i.dataset.c||"#2c333d";
   s.textContent=i.dataset.n.replace(/[^A-Za-zА-Яа-я]/g,"").slice(0,2); i.onerror=null; i.replaceWith(s);
 }
 function img(url,name,color,cls,lazy){
-  return `<img class="${cls}" src="${url}" alt="${name}" data-n="${name}" data-c="${color}" ${lazy?'loading="lazy" ':''}decoding="async" onerror="fb(this)">`;
+  return `<img class="${cls}" src="${url}" alt="${esc(name)}" data-n="${esc(name)}" data-c="${color}" ${lazy?'loading="lazy" ':''}decoding="async" onerror="fb(this)">`;
 }
 const heroUrl = h => h.img && h.img.indexOf("dota_react/heroes/")>-1 ? CDN+h.img : `${CDN}/apps/dota2/images/dota_react/heroes/${h.slug}.png`;
 const heroImg = (h,lazy)=>img(heroUrl(h),h.name,ATTRS[h.attr].c,"p",lazy);
-const itemImg = (s,lazy)=>img(ITEMS[s].img,ITEMS[s].name,icolor(s),"i",lazy);
+const itemImg = (s,lazy)=>ITEMS[s]?img(ITEMS[s].img,ITEMS[s].name,icolor(s),"i",lazy):"";
 
 /* ===== Звук ===== */
 let AC=null;
@@ -640,7 +768,7 @@ function fillBots(){
   S.team.filter(t=>!t.live).forEach(b=>{ b.role=free.shift(); b.hero=pickBot(b.role); b.bi=0; b.plan=buildPlan(b.role); });
 }
 
-/* ===== Полоса шанса на победу (Radiant vs Dire) ===== */
+/* ===== Полоса шанса на победу ===== */
 const wbarHtml = id => `<div class="wbar" id="${id}"><i style="width:50%"></i><b style="width:50%"></b><span class="wl">Radiant 50%</span><span class="wr">50% Dire</span></div>`;
 function setWbar(id,win){ const w=$(id); if(!w||!w.children||w.children.length<4) return; w.children[0].style.width=win+"%"; w.children[1].style.width=(100-win)+"%"; w.children[2].textContent="Radiant "+win+"%"; w.children[3].textContent=(100-win)+"% Dire"; }
 const curWin = () => Math.max(25,Math.min(75,S.win0+S.wins*4-(S.fights-S.wins)*4));
@@ -650,7 +778,7 @@ function pickEnemy(){ S.enemy=[]; for(let r=0;r<5;r++) S.enemy.push(pickBot(r));
 function tstat(slugs){
   let D=0,I=0,C=0,N=0,E=0,P=0,m=0;
   slugs.forEach(sl=>{ const h=hero(sl), r=h.rl||""; if(r.includes("D"))D++; if(r.includes("I"))I++; if(r.includes("C"))C++; if(r.includes("N"))N++; if(r.includes("E"))E++; if(r.includes("P"))P++; m+=MV[h.meta]; });
-  return {D:D,I:I,C:C,m:m, ctrl:Math.min(100,D*24+I*10), late:Math.min(100,C*26+N*5+m*3), tempo:Math.min(100,E*14+I*10+N*8+P*8+D*4)};
+  return {D,I,C,m, ctrl:Math.min(100,D*24+I*10), late:Math.min(100,C*26+N*5+m*3), tempo:Math.min(100,E*14+I*10+N*8+P*8+D*4)};
 }
 function showScan(){
   S.phase="scan";
@@ -669,7 +797,7 @@ function showScan(){
 }
 $("scanGo").onclick=()=>{ $("scan").classList.remove("on"); startMatch(); };
 
-/* ===== Крафт и покупки ===== */
+/* ===== Крафт, магазин 2 колонки и нейтральные ===== */
 function craft(inv,g){
   const made=[]; let changed=true; g.paid=0;
   while(changed){
@@ -683,7 +811,7 @@ function craft(inv,g){
   }
   return made;
 }
-function tryCraft(p){ const n=p.inv.slice(), g={gold:p.gold}, made=craft(n,g); if(made.length){ p.inv=n; p.gold=g.gold; } return {made:made,paid:g.paid}; }
+function tryCraft(p){ const n=p.inv.slice(), g={gold:p.gold}, made=craft(n,g); if(made.length){ p.inv=n; p.gold=g.gold; } return {made,paid:g.paid}; }
 function craftMsg(p,made,paid){
   if(!made.length) return;
   sfx("craft"); sfx("coin");
@@ -691,28 +819,57 @@ function craftMsg(p,made,paid){
   toast(paid ? `Собрано с учетом рецепта: ${nm} (−${paid}g)` : "Собрано: "+nm);
   say("команда",p.name,`собрал ${nm}`+(paid?` (рецепт −${paid}g)`:""),"sys",made[made.length-1]);
 }
+function itemTile(k,q,own){
+  const it=ITEMS[k]; if(!it) return "";
+  const match = !q || it.name.toLowerCase().includes(q);
+  return `<button class="it ${own?"own":""} ${q&&!match?"dimmed":""}" style="--c:${icolor(k)}" data-b="${k}" title="${esc(it.name)} (${it.cost}g)">${itemImg(k,true)}${it.parts?'<span class="up">⚒</span>':''}<span class="pr">${it.cost}</span></button>`;
+}
 function renderQB(){
   const box=$("qb"), k=S.qb, p=P();
-  if(!k || !ITEMS[k] || !p){ box.innerHTML='<span class="dim">Quick Buy: тапни по составному артефакту (⚒) в магазине, чтобы закрепить его.</span>'; return; }
+  if(!k || !ITEMS[k] || !p){
+    box.innerHTML='<span class="dim"><b>ЗАКРЕПЛЁННЫЕ ПРЕДМЕТЫ:</b> тапни по составному артефакту (⚒) в лавке, чтобы закрепить сборку.</span>';
+    return;
+  }
   const it=ITEMS[k], have=p.inv.slice();
-  const cells=it.parts.map(c=>{ const i=have.indexOf(c), own=i>=0; if(own) have.splice(i,1);
-    return `<button class="it ${own?"own":""}" style="--c:${icolor(c)}" data-qp="${c}" ${own?"disabled":""}>${itemImg(c,false)}<span>${iname(c)}</span><small>${own?"✓ есть":icost(c)+"g"+(ITEMS[c].parts?" ⚒":"")}</small></button>`; }).join("");
-  const rec = it.rcost ? `<div class="dim" style="margin-top:6px">+ скрытый рецепт ${it.rcost}g — спишется при сборке</div>` : "";
-  box.innerHTML=`<div class="qbh"><b>Quick Buy:</b> ${it.name} · ${it.cost}g
-    ${S.qbStack.length?'<button class="btn sm" data-qback="1">← Назад</button>':''}
-    <button class="btn sm" data-qfull="${k}">Купить целиком</button><button class="btn sm" data-qx="1">✕</button></div><div class="qbg">${cells}</div>${rec}`;
+  const cells=it.parts.map(c=>{
+    const i=have.indexOf(c), own=i>=0; if(own) have.splice(i,1);
+    return `<button class="it ${own?"own":""}" style="--c:${icolor(c)}" data-qp="${c}" title="${esc(iname(c))}" ${own?"disabled":""}>${itemImg(c,false)}${ITEMS[c]&&ITEMS[c].parts?'<span class="up">⚒</span>':''}<span class="pr">${own?"✓":icost(c)}</span></button>`;
+  }).join("");
+  const rec = it.rcost ? `<div class="dim" style="margin-top:4px">+ рецепт ${it.rcost}g спишется автоматически при сборке</div>` : "";
+  box.innerHTML=`<div class="qbh"><b>ЗАКРЕПЛЁННЫЕ ПРЕДМЕТЫ:</b> ${esc(it.name)} (${it.cost}g)
+    ${S.qbStack.length?'<button class="btn sm" data-qback="1">←</button>':''}
+    <button class="btn sm" data-qfull="${k}">Купить (${it.cost}g)</button><button class="btn sm" data-qx="1">✕</button></div><div class="qbg">${cells}</div>${rec}`;
 }
 function renderShop(){
-  const q=S.iq.trim().toLowerCase();
-  let l=Object.values(ITEMS);
-  l = q ? l.filter(i=>i.name.toLowerCase().includes(q)) : l.filter(i=>shopTab(i)===S.shop);
-  l=l.sort((a,b)=>a.cost-b.cost).slice(0,150);
-  $("shop").innerHTML = l.map(i=>`<button class="it" style="--c:${icolor(i.k)}" data-b="${i.k}">${itemImg(i.k,true)}<span>${i.name}</span><small>${i.cost}g${i.parts?" ⚒":""}</small></button>`).join("") || `<p class="dim">Ничего не найдено.</p>`;
+  const box=$("shop"), q=S.iq.trim().toLowerCase(), p=P();
+  if(S.shop==="neut"){
+    const m=gameMin(), maxTier = m>=45?5 : m>=35?4 : m>=25?3 : m>=15?2 : 1;
+    const dropHtml = S.neutDrop ? `<div class="ntier" style="border-color:var(--gold)"><div class="ntier-h"><span>🎁 Выпал жетон (Разряд ${maxTier}) — выбери 1 предмет:</span></div><div class="ndrop">${S.neutDrop.map(k=>`<button class="it" style="--c:${icolor(k)}" data-npick="${k}" title="${esc(iname(k))}">${itemImg(k,false)}</button>`).join("")}</div></div>` : "";
+    const tiersHtml=[1,2,3,4,5].map(t=>{
+      const req=[0,0,15,25,35,45][t], locked=t>maxTier;
+      return `<div class="ntier" style="${locked?"opacity:.45":""}"><div class="ntier-h"><span>Разряд ${t}</span><span class="dim">${locked?`откроется на ${req}:00`:"доступен"}</span></div><div class="ngrid">${(NEUTRALS[t]||[]).slice(0,12).map(k=>`<button class="it" style="--c:${icolor(k)}" ${locked?"disabled":""} data-nequip="${k}" title="${esc(iname(k))} (Разряд ${t})">${itemImg(k,true)}</button>`).join("")}</div></div>`;
+    }).join("");
+    box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span class="dim">Текущий разряд леса: <b style="color:var(--gold)">Тир ${maxTier}</b></span>
+      <button class="btn sm" id="rollNeut" ${S.neutRolled?"disabled":""}>${S.neutRolled?"Жетон получен":"🎲 Выбить жетон"}</button>
+    </div>${dropHtml}${tiersHtml}`;
+    return;
+  }
+  const lay = SHOP_LAYOUT[S.shop];
+  const renderCol = secs => secs.map(sec=>{
+    const extra = Object.values(ITEMS).filter(it=>!it.tier && it.cat && it.cat.tab===S.shop && it.cat.sec===sec.title && !sec.keys.includes(it.k)).map(it=>it.k);
+    const keys = sec.keys.filter(k=>ITEMS[k]).concat(extra);
+    return `<div><div class="scat-t">${sec.title}</div><div class="sgrid">${keys.map(k=>itemTile(k,q,p&&p.inv.includes(k))).join("")}</div></div>`;
+  }).join("");
+  box.innerHTML=`<div class="shop-cols"><div class="shop-col">${renderCol(lay.left)}</div><div class="shop-col">${renderCol(lay.right)}</div></div>`;
 }
 function renderInv(fresh){
   const p=P(); let h="";
-  for(let i=0;i<6;i++){ const s=p.inv[i]; h+= s?`<button class="slot itm ${fresh&&i===p.inv.length-1?"new":""}" data-s="${i}">${itemImg(s)}</button>`:`<div class="slot itm"></div>`; }
-  $("inv").innerHTML=h; renderQB(); renderTracker();
+  for(let i=0;i<6;i++){ const s=p.inv[i]; h+= s?`<button class="slot itm ${fresh&&i===p.inv.length-1?"new":""}" data-s="${i}" title="${esc(iname(s))} — продать">${itemImg(s,false)}</button>`:`<div class="slot itm"></div>`; }
+  $("inv").innerHTML=h;
+  const nk=p.neut;
+  $("neutSlot").innerHTML=`<button class="neut-circle" data-neutslot="1" title="${nk?esc(iname(nk)):"Нейтральный слот"}">${nk&&ITEMS[nk]?itemImg(nk,false):"Нейтр."}</button><span class="neut-lbl">${nk&&ITEMS[nk]?esc(iname(nk)):"7-й слот"}</span>`;
+  renderQB(); renderTracker();
 }
 function renderMatch(fresh){
   setWbar("mbar",curWin());
@@ -729,28 +886,43 @@ function penalty(p,n,why){
 }
 function buy(s){
   const p=P(), c=icost(s);
+  if(!ITEMS[s]) return;
   if(p.gold<c){ sfx("err"); toast("Не хватает золота: нужно "+c+"g"); return; }
   const next=p.inv.concat([s]), tmp={gold:p.gold-c}, made=craft(next,tmp);
   if(next.length>6){ sfx("err"); toast("Инвентарь переполнен — продай слот"); return; }
   const dup=p.inv.includes(s)&&icost(s)>=2000;
   p.gold=tmp.gold; p.inv=next; pushProfile({});
   if(made.length){ craftMsg(p,made,tmp.paid); if(made.includes(S.qb)){ S.qb=null; S.qbStack=[]; } } else sfx("buy");
-  renderInv(true); stats();
+  renderInv(true); renderShop(); stats();
   say("команда",p.name,"купил "+iname(s)+" (−"+c+"g)","tm",s);
   if(s==="shadow_amulet") penalty(p,150,"кринжовый закуп: Shadow Amulet");
   else if(dup) penalty(p,200,"дубликат: "+iname(s));
 }
 function sell(i){
   const p=P(), s=p.inv[i]; if(!s) return;
-  p.gold+=Math.floor(icost(s)/2); p.inv.splice(i,1); sfx("buy"); renderInv(false); stats();
+  p.gold+=Math.floor(icost(s)/2); p.inv.splice(i,1); sfx("buy"); renderInv(false); renderShop(); stats();
   toast("Продано: "+iname(s));
+}
+function rollNeutral(){
+  if(S.neutRolled){ toast("В этом раунде жетон уже выбит"); sfx("err"); return; }
+  const m=gameMin(), tier = m>=45?5 : m>=35?4 : m>=25?3 : m>=15?2 : 1;
+  const pool=(NEUTRALS[tier]||[]).slice().sort(()=>Math.random()-.5);
+  S.neutDrop=pool.slice(0,5); S.neutRolled=true; sfx("coin");
+  renderShop();
+}
+function equipNeutral(k){
+  const p=P(); if(!ITEMS[k]) return;
+  p.neut=k; S.neutDrop=null; sfx("craft");
+  renderInv(false); renderShop();
+  say("команда",p.name,"надел нейтральный предмет: "+iname(k),"tm",k);
+  toast("Экипировано: "+iname(k));
 }
 function botBuy(b,q){
   if(!b.plan||!b.plan.length) b.plan=buildPlan(b.role>=0?b.role:0);
   const list=b.plan, r0=tryCraft(b);
   if(r0.made.length && !q) say("команда",b.name+" ("+ROLES[b.role]+")","собрал "+r0.made.map(iname).join(", "),"tm",r0.made[r0.made.length-1],b.hero);
   while(b.bi<list.length){
-    const s=list[b.bi]; if(b.gold<icost(s)) break;
+    const s=list[b.bi]; if(!ITEMS[s]){ b.bi++; continue; } if(b.gold<icost(s)) break;
     const next=b.inv.concat([s]), tmp={gold:b.gold-icost(s)}, made=craft(next,tmp);
     if(next.length>6) break;
     b.gold=tmp.gold; b.inv=next; b.bi++;
@@ -760,7 +932,7 @@ function botBuy(b,q){
   }
 }
 
-/* ===== Тактическая карта ===== */
+/* ===== Тактическая карта Dota 2 с кемпами и рунами ===== */
 const LN_TOP=[[62,338],[42,270],[38,160],[48,80],[100,45],[200,38],[300,45],[338,62]];
 const refl=p=>[400-p[1],400-p[0]];
 const LPTS=[LN_TOP,[[62,338],[338,62]],LN_TOP.map(refl)];
@@ -772,14 +944,30 @@ function lanePt(l,t){
   const k=(d-cum[i-1])/((cum[i]-cum[i-1])||1);
   return [pts[i-1][0]+(pts[i][0]-pts[i-1][0])*k, pts[i-1][1]+(pts[i][1]-pts[i-1][1])*k];
 }
+/* 18 лесных кемпов (малые, средние, большие, древние) */
+const CAMP_DEFS = [
+  // Radiant Main Jungle & Triangle
+  {x:148,y:326,t:"S",tm:"R"},{x:184,y:305,t:"M",tm:"R"},{x:225,y:332,t:"L",tm:"R"},
+  {x:135,y:276,t:"L",tm:"R"},{x:172,y:255,t:"M",tm:"R"},{x:258,y:302,t:"S",tm:"R"},
+  {x:84,y:215,t:"A",tm:"R"},{x:116,y:192,t:"L",tm:"R"},{x:72,y:175,t:"M",tm:"R"},
+  // Dire Main Jungle & Triangle
+  {x:252,y:74,t:"S",tm:"D"},{x:216,y:95,t:"M",tm:"D"},{x:175,y:68,t:"L",tm:"D"},
+  {x:265,y:124,t:"L",tm:"D"},{x:228,y:145,t:"M",tm:"D"},{x:142,y:98,t:"S",tm:"D"},
+  {x:316,y:185,t:"A",tm:"D"},{x:284,y:208,t:"L",tm:"D"},{x:328,y:225,t:"M",tm:"D"}
+];
+const CAMP_COL = {S:"#3fd27a",M:"#e8c547",L:"#f07c2c",A:"#e0483e"};
+const RUNES_POWER = [[148,148],[252,252]];
+const RUNES_BOUNTY = [[112,235],[288,165],[212,348],[188,52]];
+const RUNE_TYPES = [["DD","#3b8ee8"],["Haste","#e0483e"],["Arcane","#b66dff"],["Regen","#2fd27a"],["Illusion","#ffd86b"]];
+
 const TW_T={R:[.30,.19,.09],D:[.70,.81,.91]};
 const R_LANE=[2,1,0,0,2], D_LANE=[0,1,2,2,0];
-const PIT=[132,132], STAGES=["Лайнинг","Мидгейм","Лейт"];
+const PIT=[126,126], STAGES=["Лайнинг","Мидгейм","Лейт"];
 const gameMin=()=>(S.round-1)*5+Math.min(4.9,S.tick*.15);
 const stageOf=m=>m<10?0:m<25?1:2;
 const LVF=[.72,.75,.68,.55,.5];
 const lvl=t=>Math.min(30,1+Math.floor(gameMin()*LVF[t.role]+t.k*.4));
-const nwOf=t=>t.gold+worth(t);
+const nwOf=t=>t.gold+worth(t)+(t.neut?600:0);
 function pushLane(rad){ const en=rad?"D":"R"; let best=1,bv=9; for(let l=0;l<3;l++){ const c=S.tw[en][l].filter(Boolean).length; if(c<bv||(c===bv&&Math.random()<.3)){ bv=c; best=l; } } return best; }
 function pushPt(rad){
   const en=rad?"D":"R", l=rad?S.pl.R:S.pl.D, i=S.tw[en][l].indexOf(1);
@@ -789,17 +977,20 @@ const ring=(c,k,n,r)=>{ const a=2*Math.PI*k/n; return [c[0]+Math.cos(a)*r, c[1]+
 function initMapState(){
   S.tw={R:[[1,1,1],[1,1,1],[1,1,1]],D:[[1,1,1],[1,1,1],[1,1,1]]};
   S.anc={R:100,D:100}; S.tick=0; S.mapEv=null; S.rosh=0; S.L=[0,0,0]; S.over=null; S.pl={R:1,D:1};
-  S.team.forEach(t=>{ t.k=0; t.d=0; t.a=0; });
-  S.foe=S.enemy.map((sl,i)=>({name:"Враг "+(i+1),live:false,hero:sl,role:i,gold:3000,inv:[],bi:0,plan:buildPlan(i),k:0,d:0,a:0}));
+  S.camps=CAMP_DEFS.map(c=>Object.assign({},c,{alive:true}));
+  S.rune=null; S.neutDrop=null; S.neutRolled=false;
+  S.team.forEach(t=>{ t.k=0; t.d=0; t.a=0; t.neut=null; t.farmCamp=null; });
+  S.foe=S.enemy.map((sl,i)=>({name:"Враг "+(i+1),live:false,hero:sl,role:i,gold:3000,inv:[],bi:0,plan:buildPlan(i),k:0,d:0,a:0,neut:null}));
   S.foe.forEach(f=>botBuy(f,true));
 }
 function mapTargets(){
   const m=gameMin(), st=stageOf(m), ev=S.mapEv, out=[];
   const adv=Math.max(-1,Math.min(1,(S.wins-(S.fights-S.wins))/4));
   for(let i=0;i<10;i++){
-    const rad=i<5, r=i%5, j=Math.sin(S.tick*.8+i*1.9)*3, j2=Math.cos(S.tick*.6+i*2.3)*3;
+    const rad=i<5, r=i%5, tObj=rad?S.team[r]:S.foe[r], j=Math.sin(S.tick*.8+i*1.9)*2.5, j2=Math.cos(S.tick*.6+i*2.3)*2.5;
     let pt;
-    if(ev && ev.type==="fight") pt=ring(lanePt(ev.lane,.5),i,10,16);
+    if(tObj && tObj.farmCamp && S.tick<tObj.farmCamp.until) pt=[tObj.farmCamp.x,tObj.farmCamp.y];
+    else if(ev && ev.type==="fight") pt=ring(lanePt(ev.lane,.5),i,10,16);
     else if(ev && ev.type==="rosh" && ev.rad===rad) pt=ring(PIT,r,5,15);
     else if(st===2) pt=ring(pushPt(rad),r,5,13);
     else {
@@ -818,21 +1009,42 @@ function heroMarker(t,i,pos){
 }
 function renderMap(){
   const poly=p=>p.map(q=>q.join(",")).join(" ");
-  const lanes=LPTS.map(p=>`<polyline points="${poly(p)}" fill="none" stroke="#6b5a38" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/><polyline points="${poly(p)}" fill="none" stroke="#a89258" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round" opacity=".7"/>`).join("");
-  const jg=[[100,255],[138,215],[205,295],[255,322],[80,195]].flatMap(p=>[p,[p[1],p[0]]]).map(p=>`<g fill="#17402a"><circle cx="${p[0]}" cy="${p[1]}" r="20" opacity=".9"/><circle cx="${p[0]+11}" cy="${p[1]-8}" r="12" opacity=".8"/><circle cx="${p[0]-10}" cy="${p[1]+9}" r="11" opacity=".8"/></g><circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#d1ab5c"/>`).join("");
+  const lanes=LPTS.map(p=>`<polyline points="${poly(p)}" fill="none" stroke="#6b5a38" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><polyline points="${poly(p)}" fill="none" stroke="#a89258" stroke-width="1.8" stroke-dasharray="3 7" stroke-linecap="round" opacity=".65"/>`).join("");
+  // Хайграунды баз и возвышенности леса
+  const hg=`
+    <polygon points="0,400 0,265 95,265 135,305 135,400" fill="#173324" stroke="#2f5e44" stroke-width="1.5"/>
+    <polygon points="400,0 400,135 305,135 265,95 265,0" fill="#2b1716" stroke="#5e2f2d" stroke-width="1.5"/>
+    <ellipse cx="185" cy="305" rx="68" ry="42" fill="#132b1f" opacity=".85"/>
+    <ellipse cx="92" cy="195" rx="36" ry="48" fill="#132b1f" opacity=".85"/>
+    <ellipse cx="215" cy="95" rx="68" ry="42" fill="#1e1718" opacity=".85"/>
+    <ellipse cx="308" cy="205" rx="36" ry="48" fill="#1e1718" opacity=".85"/>`;
+  // 18 лесных кемпов
+  const campsHtml=S.camps.map((c,idx)=>`<g class="cmp-spot" id="cmp${idx}" transform="translate(${c.x},${c.y})">
+    <circle r="${c.t==="A"?6.5:5}" fill="#0a0e12" stroke="${CAMP_COL[c.t]}" stroke-width="1.8"/>
+    <polygon points="0,-3 2.8,2 -2.8,2" fill="${CAMP_COL[c.t]}"/>
+  </g>`).join("");
+  // Руны богатства и усиления + Терзатели + Парные порталы
+  const bRunes=RUNES_BOUNTY.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#ffd86b" stroke="#000" stroke-width="1"/>`).join("");
+  const pRunes=RUNES_POWER.map((p,i)=>`<g id="prune${i}" transform="translate(${p[0]},${p[1]})"><circle r="6" fill="#0d2233" stroke="#5cc8ff" stroke-width="1.4"/><text y="2.5" text-anchor="middle" font-size="7" fill="#9ee4ff">💎</text></g>`).join("");
+  const objs=`
+    <g transform="translate(36,36)"><circle r="8" fill="#1b1433" stroke="#b66dff" stroke-width="1.5"/><text y="3" text-anchor="middle" font-size="8">🌀</text></g>
+    <g transform="translate(364,364)"><circle r="8" fill="#1b1433" stroke="#b66dff" stroke-width="1.5"/><text y="3" text-anchor="middle" font-size="8">🌀</text></g>
+    <g transform="translate(55,245)"><rect x="-5" y="-5" width="10" height="10" rx="2" fill="#1b2838" stroke="#4fd1c5" stroke-width="1.3"/><text y="2.5" text-anchor="middle" font-size="6.5" fill="#81e6d9">T</text></g>
+    <g transform="translate(345,155)"><rect x="-5" y="-5" width="10" height="10" rx="2" fill="#2d1a24" stroke="#f687b3" stroke-width="1.3"/><text y="2.5" text-anchor="middle" font-size="6.5" fill="#fbb6ce">T</text></g>`;
   let tw=""; ["R","D"].forEach(tm=>{ for(let l=0;l<3;l++) for(let k=0;k<3;k++){ const p=lanePt(l,TW_T[tm][k]); tw+=`<g class="tw ${tm}" id="tw-${tm}${l}${k}" transform="translate(${p[0].toFixed(1)},${p[1].toFixed(1)})"><rect x="-6" y="-6" width="12" height="12" rx="2"/><text y="2.6" text-anchor="middle">${k+1}</text></g>`; } });
   const anc=(tm,x,y)=>`<g class="anc ${tm}" id="anc-${tm}" transform="translate(${x},${y})"><polygon points="0,-18 16,-9 16,9 0,18 -16,9 -16,-9"/><text y="3.5" text-anchor="middle">${tm}</text></g>`;
   const tg=mapTargets(), marks=S.team.concat(S.foe).map((t,i)=>heroMarker(t,i,tg[i])).join("");
   $("mapbox").innerHTML=`<svg id="map" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Тактическая карта Dota 2">
     <defs><clipPath id="hclip"><circle r="10"/></clipPath>
-      <radialGradient id="gR"><stop offset="0" stop-color="#2fd27a" stop-opacity=".5"/><stop offset="1" stop-color="#2fd27a" stop-opacity="0"/></radialGradient>
-      <radialGradient id="gD"><stop offset="0" stop-color="#e0483e" stop-opacity=".5"/><stop offset="1" stop-color="#e0483e" stop-opacity="0"/></radialGradient></defs>
-    <rect width="400" height="400" fill="#10241a"/>
-    <path d="M-5,-5 C110,90 150,150 200,200 C250,250 290,310 405,405" fill="none" stroke="#1b4f7a" stroke-width="34"/>
-    <path d="M-5,-5 C110,90 150,150 200,200 C250,250 290,310 405,405" fill="none" stroke="#2b78b0" stroke-width="20" opacity=".7"/>
-    ${jg}${lanes}
-    <circle cx="62" cy="338" r="78" fill="url(#gR)"/><circle cx="338" cy="62" r="78" fill="url(#gD)"/>
-    <g id="pit" transform="translate(${PIT[0]},${PIT[1]})"><circle r="14" fill="#2a1a12" stroke="#c89b3c" stroke-width="2"/><text y="4" text-anchor="middle" font-size="12">🐉</text><text class="maplbl" y="27" text-anchor="middle">Рошан</text></g>
+      <radialGradient id="gR"><stop offset="0" stop-color="#2fd27a" stop-opacity=".45"/><stop offset="1" stop-color="#2fd27a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gD"><stop offset="0" stop-color="#e0483e" stop-opacity=".45"/><stop offset="1" stop-color="#e0483e" stop-opacity="0"/></radialGradient></defs>
+    <rect width="400" height="400" fill="#0f2017"/>
+    ${hg}
+    <path d="M-5,-5 C110,90 150,150 200,200 C250,250 290,310 405,405" fill="none" stroke="#18466b" stroke-width="32"/>
+    <path d="M-5,-5 C110,90 150,150 200,200 C250,250 290,310 405,405" fill="none" stroke="#286fa3" stroke-width="18" opacity=".75"/>
+    ${lanes}${campsHtml}${bRunes}${pRunes}${objs}
+    <circle cx="62" cy="338" r="72" fill="url(#gR)"/><circle cx="338" cy="62" r="72" fill="url(#gD)"/>
+    <g id="pit" transform="translate(${PIT[0]},${PIT[1]})"><circle r="13" fill="#2a1a12" stroke="#c89b3c" stroke-width="2"/><text y="4" text-anchor="middle" font-size="11">🐉</text><text class="maplbl" y="24" text-anchor="middle">Рошан</text></g>
     <text class="maplbl" x="12" y="392">Radiant</text><text class="maplbl" x="388" y="16" text-anchor="end">Dire</text>
     ${tw}${anc("R",62,338)}${anc("D",338,62)}${marks}</svg>`;
   const mb=$("mapbox");
@@ -848,6 +1060,7 @@ function updateMap(){
     for(let l=0;l<3;l++) for(let k=0;k<3;k++){ const e=document.getElementById(`tw-${tm}${l}${k}`); if(e) e.classList.toggle("down",!S.tw[tm][l][k]); }
     const a=document.getElementById("anc-"+tm); if(a){ a.classList.toggle("down",S.anc[tm]<=0); a.style.opacity=(.4+S.anc[tm]*.006).toFixed(2); }
   });
+  S.camps.forEach((c,idx)=>{ const e=document.getElementById("cmp"+idx); if(e) e.classList.toggle("dead",!c.alive); });
   const mm=Math.floor(m), ss=Math.floor((m-mm)*60);
   $("mapClock").textContent=`${mm}:${String(ss).padStart(2,"0")}`; $("mapStage").textContent=STAGES[stageOf(m)];
   const pit=document.getElementById("pit"); if(pit) pit.classList.toggle("hot",!!(S.mapEv&&S.mapEv.type==="rosh"));
@@ -856,6 +1069,11 @@ function mapTick(){
   if(S.phase!=="match") return;
   S.tick++;
   if(S.mapEv && S.tick>=S.mapEv.until) S.mapEv = S.mapEv.next ? Object.assign({},S.mapEv.next,{until:S.tick+9}) : null;
+  // Случайный спавн руны усиления на реке
+  if(S.tick%14===0){
+    const rn=rnd(RUNE_TYPES), mid=S.team.find(t=>t.role===1)||S.team[0];
+    if(mid && mid.hero) say("команда",mid.name,"подобрал руну "+rn[0]+" на реке","tm",null,mid.hero);
+  }
   updateMap();
   if(S.tick%12===0) renderTracker();
 }
@@ -888,16 +1106,17 @@ function mapAfterFight(win){
   S.mapEv=ev;
 }
 
-/* ===== Трекер персонажей (Tab-таблица) ===== */
+/* ===== Трекер персонажей (Tab-таблица с 7-м нейтральным слотом) ===== */
 function renderTracker(){
   const box=$("tracker"); if(!box || !S.foe || !S.foe.length) return;
   const row=(t,i)=>{
     const h=hero(t.hero), its=[];
     for(let k=0;k<6;k++) its.push(t.inv[k] && ITEMS[t.inv[k]] ? `<span class="mi" title="${esc(iname(t.inv[k]))}">${itemImg(t.inv[k],true)}</span>` : `<span class="mi"></span>`);
-    return `<div class="tr ${t.live?"me":""}"><span class="hi" title="${esc(h.name)} · ${ROLES[t.role]}">${heroImg(h,true)}</span><span class="lv">${lvl(t)}</span><span class="kda">${t.k}/${t.d}/${t.a}</span><span class="nw">${(nwOf(t)/1000).toFixed(1)}k</span><span class="its">${its.join("")}</span>${i===0?"<span></span>":`<button class="rb" data-rate="${i}" title="Похвалить / репорт">⚑</button>`}</div>`;
+    const nt = t.neut && ITEMS[t.neut] ? `<span class="mi nt" title="${esc(iname(t.neut))}">${itemImg(t.neut,true)}</span>` : `<span class="mi nt"></span>`;
+    return `<div class="tr ${t.live?"me":""}"><span class="hi" title="${esc(h.name)} · ${ROLES[t.role]}">${heroImg(h,true)}</span><span class="lv">${lvl(t)}</span><span class="kda">${t.k}/${t.d}/${t.a}</span><span class="nw">${(nwOf(t)/1000).toFixed(1)}k</span><span class="its">${its.join("")}</span>${nt}${i===0?"<span></span>":`<button class="rb" data-rate="${i}" title="Похвалить / репорт">⚑</button>`}</div>`;
   };
   const head=(n,cls,arr)=>`<div class="th ${cls}"><b>${n}</b><span>${arr.reduce((a,t)=>a+t.k,0)} убийств · ${(arr.reduce((a,t)=>a+nwOf(t),0)/1000).toFixed(1)}k</span></div>`;
-  box.innerHTML=`<div class="tr hd"><span></span><span>Ур.</span><span>K/D/A</span><span>NW</span><span>Предметы</span><span></span></div>`+head("Radiant","rd",S.team)+S.team.map((t,i)=>row(t,i)).join("")+head("Dire","dr",S.foe)+S.foe.map((t,i)=>row(t,i+5)).join("");
+  box.innerHTML=`<div class="tr hd"><span></span><span>Ур.</span><span>K/D/A</span><span>NW</span><span>Предметы</span><span>Н</span><span></span></div>`+head("Radiant","rd",S.team)+S.team.map((t,i)=>row(t,i)).join("")+head("Dire","dr",S.foe)+S.foe.map((t,i)=>row(t,i+5)).join("");
 }
 
 /* ===== Раунды ===== */
@@ -911,7 +1130,7 @@ function endRound(){
   bots().forEach(b=>{ b.gold+=500+S.round*90; botBuy(b); });
   S.foe.forEach(f=>{ f.gold+=500+S.round*90; botBuy(f,true); });
   live.forEach(p=>{
-    const h=hero(p.hero), pr=.4+({S:.15,A:.08,B:.02,C:-.08})[h.meta]+Math.min(worth(p)/20000,.2);
+    const h=hero(p.hero), pr=.4+({S:.15,A:.08,B:.02,C:-.08})[h.meta]+Math.min(worth(p)/20000,.2)+(p.neut?.05:0);
     if(Math.random()<pr){ p.gold+=300; S.L[R_LANE[p.role]]=Math.min(1,S.L[R_LANE[p.role]]+.5); if(Math.random()<.5) p.k++; say("все","Система",`${p.name} выиграл линию (${ROLES[p.role]}) +300g`,"sys"); }
     else {
       p.lost++; p.d++; rnd(S.foe).k++; S.L[R_LANE[p.role]]=Math.max(-1,S.L[R_LANE[p.role]]-.5); penalty(p,100,"проигранная линия");
@@ -921,19 +1140,34 @@ function endRound(){
     }
   });
   S.fights++;
-  const avg=S.team.reduce((a,t)=>a+worth(t),0)/5, mavg=S.team.reduce((a,t)=>a+MV[hero(t.hero).meta],0)/5;
-  const win=Math.random()<Math.max(.2,Math.min(.85,.3+Math.min(avg/10000,.35)+mavg*.05));
+  const avg=S.team.reduce((a,t)=>a+nwOf(t),0)/5, mavg=S.team.reduce((a,t)=>a+MV[hero(t.hero).meta],0)/5;
+  const win=Math.random()<Math.max(.2,Math.min(.85,.3+Math.min(avg/11000,.35)+mavg*.05));
   if(win){ S.wins++; live.forEach(p=>p.gold+=600); sfx("buy"); say("все","Система","Тимфайт выигран! +600g всем живым игрокам","sys"); }
   else { live.forEach(p=>penalty(p,150,"слитый тимфайт")); const sp=rnd(bots().concat(live)); say("команда",sp.name,"Кто зашёл первым? Репорт.","tm",null,sp.hero); }
   mapAfterFight(win); pushProfile({current_hero:myHero()});
   if(S.over || S.round>=R_MAX){ finishGame(); return; }
-  S.round++; S.tick=0; S.turn=0; S.team.forEach(t=>t.farmed=false);
+  S.round++; S.tick=0; S.turn=0; S.neutRolled=false; S.neutDrop=null;
+  S.team.forEach(t=>{ t.farmed=false; t.farmCamp=null; });
+  S.camps.forEach(c=>{ c.alive=true; });
   S.pl={R:pushLane(true),D:pushLane(false)}; updateMap();
   renderMatch(false); toast("Раунд "+S.round+": Ход Игрока 1");
 }
 
 /* ===== Кнопки действий ===== */
-$("farm").onclick=()=>{ const p=P(); if(p.farmed){ toast("В этом ходу уже фармил"); sfx("err"); return; } p.farmed=true; p.gold+=400; sfx("buy"); const cr=tryCraft(p); craftMsg(p,cr.made,cr.paid); renderInv(!!cr.made.length); stats(); const b=bots(); if(b.length){ const bt=rnd(b); say("команда",bt.name,rndSay(BOT_SAY),"tm",null,bt.hero); } };
+$("farm").onclick=()=>{
+  const p=P();
+  if(p.farmed){ toast("В этом ходу лес уже зачищен"); sfx("err"); return; }
+  p.farmed=true; p.gold+=400; sfx("buy");
+  // Смещаем героя к ближайшему живому кемпу Radiant на карте
+  const aliveCamps=S.camps.filter(c=>c.tm==="R" && c.alive);
+  if(aliveCamps.length){
+    const cp=rnd(aliveCamps); cp.alive=false;
+    p.farmCamp={x:cp.x,y:cp.y,until:S.tick+5};
+    updateMap();
+  }
+  const cr=tryCraft(p); craftMsg(p,cr.made,cr.paid); renderInv(!!cr.made.length); renderShop(); stats();
+  const b=bots(); if(b.length){ const bt=rnd(b); say("команда",bt.name,rndSay(BOT_SAY),"tm",null,bt.hero); }
+};
 $("pause").onclick=()=>{
   const p=P(); sfx("click"); p.dec=Math.max(0,p.dec-100); stats();
   say("все",p.name,"поставил игру на паузу","sys");
@@ -948,7 +1182,7 @@ $("tip").onclick=()=>{
 };
 $("smash").onclick=()=>{
   const p=P(); if(!p.inv.length){ toast("Нечего разбивать"); return; }
-  p.inv=["shadow_amulet"]; sfx("smash"); p.dec=Math.max(0,p.dec-500); p.shards+=50; p.cringe++; renderInv(true); stats();
+  p.inv=["shadow_amulet"]; sfx("smash"); p.dec=Math.max(0,p.dec-500); p.shards+=50; p.cringe++; renderInv(true); renderShop(); stats();
   say("все",p.name,"разбил шмотки и встал в Амулет. Невидимый и счастливый.","al");
   const fe=foeChat(); say("все",fe.who,"Он забаррикадировался в амулете! Репорт.","en",null,fe.sl); sfx("shard");
 };
@@ -959,10 +1193,10 @@ $("finish").onclick=finishGame;
 const RANKS=[["Рекрут","🪖"],["Страж","🛡️"],["Рыцарь","⚔️"],["Герой","🦸"],["Легенда","🏆"],["Властелин","👑"],["Божество","🌟"],["Титан","💎"]];
 const MMR_STEPS=[0,770,1540,2310,3080,3850,4620,5420];
 function result(p){
-  const sc=Math.round(Math.min(1,p.dec/10000)*50 + MV[hero(p.hero).meta]/3*30 + Math.min(1,worth(p)/20000)*20);
+  const sc=Math.round(Math.min(1,p.dec/10000)*50 + MV[hero(p.hero).meta]/3*30 + Math.min(1,nwOf(p)/20000)*20);
   const own=p===S.team[0] && PROFILE, mmr=own?PROFILE.mmr:Math.round(800+sc*70);
   let ri=Math.min(7,Math.floor(sc/12.5)); if(own){ ri=0; MMR_STEPS.forEach((v,i)=>{ if(mmr>=v) ri=i; }); }
-  return {sc:sc, r:RANKS[ri], mmr:mmr};
+  return {sc, r:RANKS[ri], mmr};
 }
 function summary(){
   return S.team.filter(t=>t.live).map(p=>{ const r=result(p); return `${r.r[1]} ${p.name} (${hero(p.hero).name}, ${ROLES[p.role]}): ${r.r[0]}, ${r.sc} очк., ММР ${r.mmr}, порядочность ${p.dec}, осколки ${p.shards}`; });
@@ -979,7 +1213,7 @@ $("share").onclick=()=>{
   const text="Разбор партии в Dota 2 Draft & Macro Simulator:\n"+summary().join("\n");
   const url=location.href.startsWith("http")?location.href:"https://t.me";
   if(tg && tg.openTelegramLink){ tg.openTelegramLink("https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(text)); }
-  else if(navigator.share){ navigator.share({title:"Разбор партии",text:text,url:url}).catch(()=>{}); }
+  else if(navigator.share){ navigator.share({title:"Разбор партии",text,url}).catch(()=>{}); }
   else if(navigator.clipboard){ navigator.clipboard.writeText(text).then(()=>toast("Разбор скопирован")).catch(()=>toast("Не удалось скопировать")); }
   else toast("Шеринг недоступен в этом браузере");
 };
@@ -1005,14 +1239,14 @@ async function startParty(n){
     const lk=i>=1&&i<n?links[i-1]:null;
     return {name:i<n?"Игрок "+(i+1):"Бот "+(i-n+1), live:i<n, hero:null, role:-1, gold:0,
       shards:i===0&&PROFILE?PROFILE.shards:(lk?lk.shards:0), dec:i===0&&PROFILE?PROFILE.behavior:(lk?lk.behavior:10000),
-      tg_id:i===0?(PROFILE?PROFILE.tg_id:null):(lk?lk.tg_id:null), inv:[], cringe:0, farmed:false, lost:0, bi:0, k:0, d:0, a:0, reports:0};
+      tg_id:i===0?(PROFILE?PROFILE.tg_id:null):(lk?lk.tg_id:null), inv:[], neut:null, cringe:0, farmed:false, lost:0, bi:0, k:0, d:0, a:0, reports:0};
   });
   S.lp=!!(PROFILE && PROFILE.lp_games>0);
   S.lpOffer=S.lp?HEROES.slice().sort(()=>Math.random()-.5).slice(0,3).map(h=>h.slug):[];
   draftAll(); stats(); show("s-draft");
 }
 function startMatch(){
-  S.phase="match"; S.turn=0; S.round=1;
+  S.phase="match"; S.turn=0; S.round=1; S.shop="basic"; S.iq=""; $("iq").value="";
   S.team.forEach(t=>{ t.gold=3000; });
   initMapState(); pushProfile({current_hero:myHero()});
   $("chat").innerHTML="";
@@ -1041,8 +1275,11 @@ document.addEventListener("click",e=>{
   else if(t.dataset.rate){ openRate(+t.dataset.rate); }
   else if(t.dataset.tab){ $("tracker").classList.toggle("hidden"); }
   else if(t.dataset.shop){ S.shop=t.dataset.shop; document.querySelectorAll("[data-shop]").forEach(b=>b.classList.toggle("on",b===t)); renderShop(); }
+  else if(t.id==="rollNeut"){ rollNeutral(); }
+  else if(t.dataset.npick || t.dataset.nequip){ equipNeutral(t.dataset.npick||t.dataset.nequip); }
+  else if(t.dataset.neutslot){ S.shop="neut"; document.querySelectorAll("[data-shop]").forEach(b=>b.classList.toggle("on",b.dataset.shop==="neut")); renderShop(); }
   else if(t.dataset.b){ const k=t.dataset.b; if(ITEMS[k] && ITEMS[k].parts){ S.qb=k; S.qbStack=[]; sfx("click"); renderQB(); } else buy(k); }
-  else if(t.dataset.qp){ const c=t.dataset.qp; if(ITEMS[c].parts){ S.qbStack.push(S.qb); S.qb=c; sfx("click"); renderQB(); } else buy(c); }
+  else if(t.dataset.qp){ const c=t.dataset.qp; if(ITEMS[c]&&ITEMS[c].parts){ S.qbStack.push(S.qb); S.qb=c; sfx("click"); renderQB(); } else buy(c); }
   else if(t.dataset.qfull) buy(t.dataset.qfull);
   else if(t.dataset.qback){ S.qb=S.qbStack.pop()||null; renderQB(); }
   else if(t.dataset.qx){ S.qb=null; S.qbStack=[]; renderQB(); }
@@ -1060,6 +1297,7 @@ $("setReset").onclick=async()=>{
   const r=await loadAll(true); toast("База обновлена: герои — "+r[0]+", предметы — "+r[1]); sfx("coin");
 };
 $("iq").oninput=e=>{ S.iq=e.target.value; renderShop(); };
+$("iqc").onclick=()=>{ $("iq").value=""; S.iq=""; renderShop(); };
 $("q").oninput=e=>{ S.q=e.target.value; renderGrid(); };
 $("qc").onclick=()=>{ $("q").value=""; S.q=""; renderGrid(); };
 $("metaSw").onchange=e=>{ S.meta=e.target.checked; renderGrid(); };
@@ -1071,6 +1309,7 @@ async function loadAll(force){
   $("dataStatus").textContent=`Героев: ${HEROES.length} (${res[0]}) · Предметов: ${Object.keys(ITEMS).length} (${res[1]})`;
   btns.forEach(b=>b.disabled=false); return res;
 }
+
 /* ===== Репорты и похвалы ===== */
 const roster = () => S.team.concat(S.foe);
 let RATE_IDX=null;
@@ -1118,7 +1357,7 @@ function admRowHtml(r,now){
     <div class="pcr"><button class="btn sm" data-pa="beh1">💀 1 поряды</button><button class="btn sm" data-pa="beh12">😇 12 000 поряды</button></div>
     <div class="pcr"><input type="number" data-in="beh" placeholder="Порядочность"><button class="btn sm" data-pa="behx">ОК</button></div>
     <div class="pcr"><input type="number" data-in="sh" placeholder="Осколки"><button class="btn sm" data-pa="shx">ОК</button><button class="btn sm" data-pa="shp">+5000</button><button class="btn sm" data-pa="shm">-5000</button></div>
-    <div class="pcr"><input type="number" data-in="mmr" placeholder="ММР"><button class="btn sm" data-pa="mmrx">ОК</button><button class="btn sm" data-pa="mmrp">+5000</button><button class="btn sm" data-pa="mmrm">-5000</button></div>
+    <div class="pcr"><input type="number" data-in="mmr" placeholder="ММР"><button class="btn sm" data-pa="mmrx">ОК</button><button class="btn sm" data-pa="mmrp">+500</button><button class="btn sm" data-pa="mmrm">-500</button></div>
     <div class="pcr"><label class="sw"><input type="checkbox" data-pt="plus" ${r.dota_plus?"checked":""}> Dota Plus (${r.dota_plus?"Вкл":"Выкл"})</label></div>
     <div class="pcr"><button class="btn sm" data-pa="lp">⚠️ Выдать ЛП (3 игры)</button><button class="btn sm" data-pa="rep0">🗑️ Сбросить репорты</button></div>
     <div class="pcr"><input type="text" data-in="reason" placeholder="Причина бана"><button class="btn sm red" data-pa="ban">${r.is_banned?"🔓 Разбанить":"🔨 Забанить"}</button></div>
@@ -1154,8 +1393,8 @@ async function admPlayer(act,id,card){
   else if(act==="shp") patch={shards:(row.shards||0)+5000};
   else if(act==="shm") patch={shards:Math.max(0,(row.shards||0)-5000)};
   else if(act==="mmrx"){ v=need("mmr"); if(v===null) return; patch={mmr:v}; }
-  else if(act==="mmrp") patch={mmr:(row.mmr||0)+5000};
-  else if(act==="mmrm") patch={mmr:Math.max(0,(row.mmr||0)-5000)};
+  else if(act==="mmrp") patch={mmr:(row.mmr||0)+500};
+  else if(act==="mmrm") patch={mmr:Math.max(0,(row.mmr||0)-500)};
   else if(act==="plus") patch={dota_plus:!row.dota_plus};
   else if(act==="lp") patch={lp_games:(row.lp_games||0)+3};
   else if(act==="rep0") patch={reports_count:0};
